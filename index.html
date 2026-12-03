@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngân hàng câu hỏi Xử lý tín hiệu (IT4172) — Ôn tập theo chương</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Danh mục chương">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h3l2.5-7 4 14 3.5-10 2.5 3H22" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Xử lý tín hiệu</div>
+            <div class="brand-sub">Ngân hàng IT4172 • HUST</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress -->
+      <div class="sidebar-stats">
+        <div class="stats-row">
+          <span>Tiến độ ôn tập</span>
+          <strong id="overallPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="stats-mini-grid">
+          <div class="mini-stat">
+            <span class="mini-stat-val green" id="statCorrect">0</span>
+            <span class="mini-stat-lbl">Đúng</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-val red" id="statWrong">0</span>
+            <span class="mini-stat-lbl">Sai</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-val amber" id="statBookmarked">0</span>
+            <span class="mini-stat-lbl">Lưu lại</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Navigation -->
+      <nav class="sidebar-nav" id="chapterNav"></nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="btn btn-primary" style="flex:1" id="openExamModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Thi thử tính giờ
+        </button>
+        <button class="btn btn-icon" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục chương">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Tìm câu hỏi, mã câu (#a81221), công thức, chủ đề..." />
+          </div>
+        </div>
+
+        <div class="topbar-actions" id="practiceToolbar">
+          <button class="btn" id="revealAllBtn" title="Hiện sẵn toàn bộ đáp án đúng và giải thích để đọc ôn nhanh">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            Hiện tất cả đáp án
+          </button>
+          <button class="btn" id="shuffleBtn" title="Xáo trộn thứ tự câu hỏi trong chương">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+            Trộn câu
+          </button>
+          <button class="btn btn-danger-ghost" id="resetProgressBtn" title="Xóa lịch sử làm bài của chương hiện tại hoặc toàn bộ">
+            Làm lại
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <!-- Dynamic content rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Exam Setup Modal -->
+  <div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="examModalTitle">Tạo đề thi thử tính giờ</h2>
+      <p class="modal-desc">Mô phỏng bài kiểm tra môn Xử lý tín hiệu. Đáp án và giải thích chi tiết sẽ hiển thị ngay sau khi bạn nộp bài.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="examScope">Phạm vi kiến thức</label>
+        <select id="examScope" class="form-select">
+          <option value="all">Tổng hợp cả 5 chương (81 câu)</option>
+          <option value="1">Chương 1: Tín hiệu rời rạc & Lấy mẫu</option>
+          <option value="2">Chương 2: Hệ thống LTI & Tổng chập</option>
+          <option value="3">Chương 3: Biến đổi Z & Hàm truyền đạt</option>
+          <option value="4">Chương 4: Biến đổi Fourier (DTFT, DFT)</option>
+          <option value="5">Chương 5: Bộ lọc số (Lý tưởng & FIR)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="examCount">Số lượng câu hỏi</label>
+        <select id="examCount" class="form-select">
+          <option value="15">15 câu (Thi nhanh)</option>
+          <option value="25" selected>25 câu (Chuẩn Mã đề thi cuối kỳ)</option>
+          <option value="45">45 câu (Chuẩn Đề thi quá trình)</option>
+          <option value="999">Toàn bộ câu hỏi trong phạm vi</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="examTime">Thời gian làm bài</label>
+        <select id="examTime" class="form-select">
+          <option value="15">15 phút</option>
+          <option value="30" selected>30 phút</option>
+          <option value="45">45 phút</option>
+          <option value="60">60 phút</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="closeExamModalBtn">Hủy</button>
+        <button class="btn btn-primary" id="startExamBtn">Bắt đầu làm bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="diagrams.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
