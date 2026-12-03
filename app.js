@@ -1,5 +1,5 @@
 (function () {
-  const STORAGE_KEY = 'it4172_quiz_state_v1';
+  const STORAGE_KEY = 'it4172_quiz_ch12_v2';
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   const chapters = window.CHAPTERS || [];
@@ -7,7 +7,8 @@
 
   // Persistent state
   let state = {
-    activeChapter: 1, // 0 = all chapters, 1..5 = specific chapter
+    activeChapter: 1, // 0 = all (4 chapters), 1..4 = Ch 1..4
+    activeSection: 'all', // 'all' | '1.1'..'4.4'
     filterStatus: 'all', // all | unanswered | wrong | bookmarked
     searchQuery: '',
     viewMode: 'list', // list | focus
@@ -31,7 +32,9 @@
       if (saved.answers && typeof saved.answers === 'object') state.answers = saved.answers;
       if (saved.bookmarks && typeof saved.bookmarks === 'object') state.bookmarks = saved.bookmarks;
       if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
-      if (typeof saved.activeChapter === 'number') state.activeChapter = saved.activeChapter;
+      if (typeof saved.activeChapter === 'number' && (saved.activeChapter === 0 || chapters.some((c) => c.id === saved.activeChapter))) {
+        state.activeChapter = saved.activeChapter;
+      }
       if (saved.viewMode === 'list' || saved.viewMode === 'focus') state.viewMode = saved.viewMode;
     } catch (_) {
       // Ignore storage errors
@@ -70,7 +73,7 @@
     if (!text) return '';
     return text
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*\(([^)]+)\)\*/g, '<em class="note-italic">($1)</em>');
+      .replace(/\*\((.+?)\)\*/g, '<em class="note-italic">($1)</em>');
   }
 
   function renderMath(container) {
@@ -103,6 +106,9 @@
 
     if (state.activeChapter !== 0) {
       list = list.filter((q) => q.chapter === state.activeChapter);
+      if (state.activeSection !== 'all') {
+        list = list.filter((q) => q.section === state.activeSection);
+      }
     }
 
     if (state.filterStatus === 'unanswered') {
@@ -211,6 +217,7 @@
           stopExam();
         }
         state.activeChapter = Number(btn.dataset.chapter);
+        state.activeSection = 'all';
         state.focusIndex = 0;
         saveState();
         closeMobileSidebar();
@@ -355,10 +362,14 @@
     }
 
     const ch = state.activeChapter === 0 ? null : getChapterById(state.activeChapter);
-    const chapterPool =
+    const fullChapterPool =
       state.activeChapter === 0
         ? allQuestions
         : allQuestions.filter((q) => q.chapter === state.activeChapter);
+    const chapterPool =
+      ch && state.activeSection !== 'all'
+        ? fullChapterPool.filter((q) => q.section === state.activeSection)
+        : fullChapterPool;
 
     const filtered = getFilteredQuestions();
     if (state.focusIndex >= filtered.length) state.focusIndex = Math.max(0, filtered.length - 1);
@@ -373,14 +384,14 @@
       <section class="chapter-hero">
         <div>
           <div class="hero-badge" style="background:${badgeColor}18; color:${badgeColor}">
-            ${ch ? `${ch.shortTitle} • ${chapterPool.length} câu hỏi` : `Tổng hợp 5 chương • ${chapterPool.length} câu hỏi`}
+            ${ch ? `${ch.shortTitle} • ${fullChapterPool.length} câu hỏi trắc nghiệm` : `Tổng hợp 4 chương (Lecture Note) • ${fullChapterPool.length} câu`}
           </div>
           <h1 class="hero-title">${ch ? ch.title : 'Ngân hàng câu hỏi Xử lý tín hiệu (IT4172)'}</h1>
           <p class="hero-subtitle">
             ${
               ch
                 ? ch.subtitle
-                : 'Toàn bộ 81 câu hỏi trắc nghiệm chọn lọc từ Đề thi Quá trình (Kíp 1 & Kíp 2), Mã đề 02 và Bài tập Kiểm tra quá trình — kèm lời giải chi tiết từng bước.'
+                : `Toàn bộ ${allQuestions.length} câu hỏi trắc nghiệm phủ đủ 4 chương trong Bài giảng học phần IT4172 — kèm hình vẽ và giải thích đáp án chi tiết từng bước.`
             }
           </p>
         </div>
@@ -392,6 +403,22 @@
         </div>
       </section>
     `;
+
+    let sectionHtml = '';
+    if (ch && Array.isArray(ch.sections) && ch.sections.length > 0) {
+      const secButtons = ch.sections
+        .map((sec) => {
+          const secCount = fullChapterPool.filter((q) => q.section === sec.id).length;
+          return `<button class="section-chip ${state.activeSection === sec.id ? 'active' : ''}" data-section="${sec.id}">${sec.label} (${secCount})</button>`;
+        })
+        .join('');
+      sectionHtml = `
+        <div class="section-bar" role="group" aria-label="Lọc theo mục bài giảng">
+          <button class="section-chip ${state.activeSection === 'all' ? 'active' : ''}" data-section="all">Tất cả mục (${fullChapterPool.length})</button>
+          ${secButtons}
+        </div>
+      `;
+    }
 
     const filterHtml = `
       <div class="filter-bar">
@@ -464,7 +491,7 @@
       `;
     }
 
-    workspace.innerHTML = heroHtml + filterHtml + bodyHtml;
+    workspace.innerHTML = heroHtml + sectionHtml + filterHtml + bodyHtml;
     attachWorkspaceHandlers(workspace, filtered, false);
     renderMath(workspace);
   }
@@ -594,6 +621,15 @@
       });
     });
 
+    // Section filter chips
+    workspace.querySelectorAll('[data-section]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeSection = btn.dataset.section;
+        state.focusIndex = 0;
+        renderPracticeWorkspace();
+      });
+    });
+
     // Status filter pills
     workspace.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -607,6 +643,7 @@
     const clearBtn = document.getElementById('clearFiltersBtn');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
+        state.activeSection = 'all';
         state.filterStatus = 'all';
         state.searchQuery = '';
         document.getElementById('searchInput').value = '';
@@ -825,10 +862,13 @@
   }
 
   function updateFilterCountsText() {
-    const chapterPool =
+    let chapterPool =
       state.activeChapter === 0
         ? allQuestions
         : allQuestions.filter((q) => q.chapter === state.activeChapter);
+    if (state.activeChapter !== 0 && state.activeSection !== 'all') {
+      chapterPool = chapterPool.filter((q) => q.section === state.activeSection);
+    }
     const chDone = chapterPool.filter((q) => state.answers[q.id] !== undefined).length;
     const chCorrect = chapterPool.filter((q) => state.answers[q.id] === q.correct).length;
     const chWrong = chDone - chCorrect;
@@ -967,7 +1007,7 @@
     // Reset progress
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
       const ch = state.activeChapter === 0 ? null : getChapterById(state.activeChapter);
-      const label = ch ? `${ch.shortTitle}: ${ch.title}` : 'TOÀN BỘ 5 chương';
+      const label = ch ? `${ch.shortTitle}: ${ch.title}` : 'TOÀN BỘ 4 chương';
       if (!confirm(`Xóa lịch sử chọn đáp án của ${label} để làm lại từ đầu?`)) return;
 
       const targets =

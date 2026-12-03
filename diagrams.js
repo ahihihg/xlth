@@ -1,4 +1,4 @@
-// Crisp SVG diagram generators for IT4172 Signal Processing questions
+// Crisp SVG diagram generators for IT4172 Signal Processing (Chapters 1 & 2)
 window.DIAGRAMS = (function () {
   function renderStemPlot(title, yLabel, samples, xMin = -5, xMax = 5, yMax = 4) {
     const W = 460;
@@ -89,7 +89,7 @@ window.DIAGRAMS = (function () {
     return `
       <div class="diagram-wrap">
         <div class="diagram-card">
-          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Đồ thị tín hiệu hình sin liên tục">
+          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Đồ thị biểu diễn tín hiệu">
             <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" class="svg-frame"/>
             ${grid}
             <polyline points="${pts.join(' ')}" fill="none" class="svg-curve"/>
@@ -101,7 +101,7 @@ window.DIAGRAMS = (function () {
     `;
   }
 
-  function sampledSine50Hz() {
+  function renderSampledSine(captionHtml) {
     const W = 540;
     const H = 250;
     const padL = 56;
@@ -139,17 +139,25 @@ window.DIAGRAMS = (function () {
     return `
       <div class="diagram-wrap">
         <div class="diagram-card">
-          <div class="diagram-caption">Tín hiệu sau lấy mẫu (F<sub>s</sub> = 1 kHz, chu kỳ N = 20 mẫu)</div>
-          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Đồ thị tín hiệu sin sau lấy mẫu">
+          ${captionHtml ? `<div class="diagram-caption">${captionHtml}</div>` : ''}
+          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Đồ thị biểu diễn tín hiệu theo mẫu">
             <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" class="svg-frame"/>
             ${grid}
             ${stems}
-            <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" class="svg-axis-label">Mẫu (n)</text>
+            <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" class="svg-axis-label">Mẫu</text>
             <text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" class="svg-axis-label">Biên độ</text>
           </svg>
         </div>
       </div>
     `;
+  }
+
+  function sampledSine50Hz() {
+    return renderSampledSine('Biểu diễn tín hiệu sin sau khi lấy mẫu với F<sub>s</sub> = 1 kHz');
+  }
+
+  function discreteSineNeutral() {
+    return renderSampledSine('');
   }
 
   function shiftLeftPlots() {
@@ -185,30 +193,23 @@ window.DIAGRAMS = (function () {
                 <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
               </marker>
             </defs>
-            <!-- Input x(n) -->
             <text x="36" y="72" text-anchor="middle" class="svg-block-text">x(n)</text>
             <line x1="18" y1="84" x2="96" y2="84" class="svg-wire" marker-end="url(#arr14)"/>
-            <!-- h1(n) -->
             <rect x="100" y="62" width="76" height="44" rx="8" class="svg-block"/>
             <text x="138" y="89" text-anchor="middle" class="svg-block-text">h₁(n)</text>
-            <!-- Branch to parallel -->
             <line x1="176" y1="84" x2="225" y2="84" class="svg-wire"/>
             <circle cx="225" cy="84" r="3.5" class="svg-junction"/>
             <polyline points="225,84 225,36 276,36" fill="none" class="svg-wire" marker-end="url(#arr14)"/>
             <polyline points="225,84 225,132 276,132" fill="none" class="svg-wire" marker-end="url(#arr14)"/>
-            <!-- h2(n) & h3(n) -->
             <rect x="280" y="14" width="78" height="44" rx="8" class="svg-block"/>
             <text x="319" y="41" text-anchor="middle" class="svg-block-text">h₂(n)</text>
             <rect x="280" y="110" width="78" height="44" rx="8" class="svg-block"/>
             <text x="319" y="137" text-anchor="middle" class="svg-block-text">h₃(n)</text>
-            <!-- To summer -->
             <polyline points="358,36 420,36 420,64" fill="none" class="svg-wire" marker-end="url(#arr14)"/>
             <polyline points="358,132 420,132 420,104" fill="none" class="svg-wire" marker-end="url(#arr14)"/>
-            <!-- Summer -->
             <circle cx="420" cy="84" r="16" class="svg-sum"/>
             <line x1="412" y1="84" x2="428" y2="84" class="svg-wire"/>
             <line x1="420" y1="76" x2="420" y2="92" class="svg-wire"/>
-            <!-- Output y(n) -->
             <line x1="436" y1="84" x2="514" y2="84" class="svg-wire" marker-end="url(#arr14)"/>
             <text x="488" y="72" text-anchor="middle" class="svg-block-text">y(n)</text>
           </svg>
@@ -249,6 +250,139 @@ window.DIAGRAMS = (function () {
     `;
   }
 
+  function blockDiagramFir3Delay() {
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Sơ đồ khối hệ thống TTBB không truy hồi (D là phần tử trễ 1 mẫu)</div>
+          <svg viewBox="0 0 420 260" class="diagram-svg" role="img" aria-label="Sơ đồ khối hệ thống FIR 3 khâu trễ">
+            <defs>
+              <marker id="arrF3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
+              </marker>
+            </defs>
+            <!-- Top line x(n) -> gain 3 -> sum -> y(n) -->
+            <text x="48" y="34" text-anchor="middle" class="svg-block-text">x(n)</text>
+            <line x1="22" y1="46" x2="180" y2="46" class="svg-wire" marker-end="url(#arrF3)"/>
+            <polygon points="184,36 206,46 184,56" class="svg-block"/>
+            <text x="195" y="28" text-anchor="middle" class="svg-block-text">3</text>
+            <line x1="206" y1="46" x2="292" y2="46" class="svg-wire" marker-end="url(#arrF3)"/>
+            <circle cx="310" cy="46" r="14" class="svg-sum"/>
+            <line x1="303" y1="46" x2="317" y2="46" class="svg-wire"/>
+            <line x1="310" y1="39" x2="310" y2="53" class="svg-wire"/>
+            <line x1="324" y1="46" x2="394" y2="46" class="svg-wire" marker-end="url(#arrF3)"/>
+            <text x="372" y="34" text-anchor="middle" class="svg-block-text">y(n)</text>
+
+            <!-- Delay chain (3 D blocks) -->
+            <circle cx="100" cy="46" r="3.5" class="svg-junction"/>
+            <line x1="100" y1="46" x2="100" y2="66" class="svg-wire" marker-end="url(#arrF3)"/>
+            <rect x="82" y="70" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="100" y="91" text-anchor="middle" class="svg-block-text">D</text>
+
+            <!-- Tap 1: gain 2 -->
+            <line x1="100" y1="102" x2="100" y2="132" class="svg-wire" marker-end="url(#arrF3)"/>
+            <circle cx="100" cy="117" r="3.5" class="svg-junction"/>
+            <line x1="100" y1="117" x2="180" y2="117" class="svg-wire" marker-end="url(#arrF3)"/>
+            <polygon points="184,107 206,117 184,127" class="svg-block"/>
+            <text x="195" y="99" text-anchor="middle" class="svg-block-text">2</text>
+            <line x1="206" y1="117" x2="292" y2="117" class="svg-wire" marker-end="url(#arrF3)"/>
+            <circle cx="310" cy="117" r="14" class="svg-sum"/>
+            <line x1="303" y1="117" x2="317" y2="117" class="svg-wire"/>
+            <line x1="310" y1="110" x2="310" y2="124" class="svg-wire"/>
+            <line x1="310" y1="103" x2="310" y2="64" class="svg-wire" marker-end="url(#arrF3)"/>
+
+            <!-- D block 2 (no tap) -->
+            <rect x="82" y="136" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="100" y="157" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="100" y1="168" x2="100" y2="188" class="svg-wire" marker-end="url(#arrF3)"/>
+
+            <!-- D block 3 -> tap 3: gain 5 -->
+            <rect x="82" y="192" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="100" y="213" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="100,224 100,244 180,244" fill="none" class="svg-wire" marker-end="url(#arrF3)"/>
+            <polygon points="184,234 206,244 184,254" class="svg-block"/>
+            <text x="195" y="226" text-anchor="middle" class="svg-block-text">5</text>
+            <polyline points="206,244 310,244 310,135" fill="none" class="svg-wire" marker-end="url(#arrF3)"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function blockDiagramIirDirect1() {
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Sơ đồ khối hệ thống TTBB truy hồi dạng trực tiếp I (D là phần tử trễ 1 mẫu)</div>
+          <svg viewBox="0 0 560 260" class="diagram-svg" role="img" aria-label="Sơ đồ khối hệ thống IIR trực tiếp I">
+            <defs>
+              <marker id="arrI1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
+              </marker>
+            </defs>
+            <!-- Top line -->
+            <text x="42" y="34" text-anchor="middle" class="svg-block-text">x(n)</text>
+            <line x1="18" y1="46" x2="174" y2="46" class="svg-wire" marker-end="url(#arrI1)"/>
+            <polygon points="178,36 200,46 178,56" class="svg-block"/>
+            <text x="189" y="28" text-anchor="middle" class="svg-block-text">3</text>
+            <line x1="200" y1="46" x2="274" y2="46" class="svg-wire" marker-end="url(#arrI1)"/>
+            <circle cx="292" cy="46" r="14" class="svg-sum"/>
+            <line x1="285" y1="46" x2="299" y2="46" class="svg-wire"/>
+            <line x1="292" y1="39" x2="292" y2="53" class="svg-wire"/>
+
+            <!-- Connection to second summer -->
+            <line x1="306" y1="46" x2="354" y2="46" class="svg-wire" marker-end="url(#arrI1)"/>
+            <circle cx="372" cy="46" r="14" class="svg-sum"/>
+            <line x1="365" y1="46" x2="379" y2="46" class="svg-wire"/>
+            <line x1="372" y1="39" x2="372" y2="53" class="svg-wire"/>
+
+            <!-- Output y(n) -->
+            <line x1="386" y1="46" x2="534" y2="46" class="svg-wire" marker-end="url(#arrI1)"/>
+            <text x="514" y="34" text-anchor="middle" class="svg-block-text">y(n)</text>
+
+            <!-- Left feedforward delay chain -->
+            <circle cx="96" cy="46" r="3.5" class="svg-junction"/>
+            <line x1="96" y1="46" x2="96" y2="66" class="svg-wire" marker-end="url(#arrI1)"/>
+            <rect x="78" y="70" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="96" y="91" text-anchor="middle" class="svg-block-text">D</text>
+
+            <line x1="96" y1="102" x2="96" y2="132" class="svg-wire" marker-end="url(#arrI1)"/>
+            <circle cx="96" cy="117" r="3.5" class="svg-junction"/>
+            <line x1="96" y1="117" x2="174" y2="117" class="svg-wire" marker-end="url(#arrI1)"/>
+            <polygon points="178,107 200,117 178,127" class="svg-block"/>
+            <text x="189" y="99" text-anchor="middle" class="svg-block-text">2</text>
+            <line x1="200" y1="117" x2="274" y2="117" class="svg-wire" marker-end="url(#arrI1)"/>
+            <circle cx="292" cy="117" r="14" class="svg-sum"/>
+            <line x1="285" y1="117" x2="299" y2="117" class="svg-wire"/>
+            <line x1="292" y1="110" x2="292" y2="124" class="svg-wire"/>
+            <line x1="292" y1="103" x2="292" y2="64" class="svg-wire" marker-end="url(#arrI1)"/>
+
+            <rect x="78" y="136" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="96" y="157" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="96" y1="168" x2="96" y2="188" class="svg-wire" marker-end="url(#arrI1)"/>
+
+            <rect x="78" y="192" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="96" y="213" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="96,224 96,244 174,244" fill="none" class="svg-wire" marker-end="url(#arrI1)"/>
+            <polygon points="178,234 200,244 178,254" class="svg-block"/>
+            <text x="189" y="226" text-anchor="middle" class="svg-block-text">5</text>
+            <polyline points="200,244 292,244 292,135" fill="none" class="svg-wire" marker-end="url(#arrI1)"/>
+
+            <!-- Right feedback branch: y(n) -> D -> gain 4 (left) -> second summer -->
+            <circle cx="478" cy="46" r="3.5" class="svg-junction"/>
+            <line x1="478" y1="46" x2="478" y2="66" class="svg-wire" marker-end="url(#arrI1)"/>
+            <rect x="460" y="70" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="478" y="91" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="478,102 478,120 442,120" fill="none" class="svg-wire" marker-end="url(#arrI1)"/>
+            <polygon points="438,110 416,120 438,130" class="svg-block"/>
+            <text x="427" y="102" text-anchor="middle" class="svg-block-text">4</text>
+            <polyline points="416,120 372,120 372,64" fill="none" class="svg-wire" marker-end="url(#arrI1)"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
   function blockDiagramBtkt1() {
     return `
       <div class="diagram-wrap">
@@ -260,7 +394,6 @@ window.DIAGRAMS = (function () {
                 <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
               </marker>
             </defs>
-            <!-- Main line -->
             <text x="36" y="34" text-anchor="middle" class="svg-block-text">x(n)</text>
             <line x1="18" y1="46" x2="206" y2="46" class="svg-wire" marker-end="url(#arrB1)"/>
             <circle cx="224" cy="46" r="16" class="svg-sum"/>
@@ -273,7 +406,6 @@ window.DIAGRAMS = (function () {
             <line x1="450" y1="46" x2="538" y2="46" class="svg-wire" marker-end="url(#arrB1)"/>
             <text x="512" y="34" text-anchor="middle" class="svg-block-text">y(n)</text>
 
-            <!-- Stage 1 feedforward -->
             <circle cx="76" cy="46" r="3.5" class="svg-junction"/>
             <polyline points="76,46 76,154 128,154" fill="none" class="svg-wire" marker-end="url(#arrB1)"/>
             <rect x="132" y="136" width="44" height="36" rx="6" class="svg-block-accent"/>
@@ -283,7 +415,6 @@ window.DIAGRAMS = (function () {
             <text x="224" y="116" text-anchor="middle" class="svg-block-accent-text">-1</text>
             <line x1="224" y1="88" x2="224" y2="66" class="svg-wire" marker-end="url(#arrB1)"/>
 
-            <!-- Stage 2 feedforward -->
             <circle cx="294" cy="46" r="3.5" class="svg-junction"/>
             <polyline points="294,46 294,154 338,154" fill="none" class="svg-wire" marker-end="url(#arrB1)"/>
             <rect x="342" y="136" width="44" height="36" rx="6" class="svg-block-accent"/>
@@ -309,7 +440,6 @@ window.DIAGRAMS = (function () {
                 <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
               </marker>
             </defs>
-            <!-- Main line -->
             <text x="36" y="34" text-anchor="middle" class="svg-block-text">x(n)</text>
             <line x1="18" y1="46" x2="206" y2="46" class="svg-wire" marker-end="url(#arrB2)"/>
             <circle cx="224" cy="46" r="16" class="svg-sum"/>
@@ -322,7 +452,6 @@ window.DIAGRAMS = (function () {
             <line x1="330" y1="46" x2="538" y2="46" class="svg-wire" marker-end="url(#arrB2)"/>
             <text x="512" y="34" text-anchor="middle" class="svg-block-text">y(n)</text>
 
-            <!-- Stage 1 feedforward -->
             <circle cx="76" cy="46" r="3.5" class="svg-junction"/>
             <polyline points="76,46 76,154 128,154" fill="none" class="svg-wire" marker-end="url(#arrB2)"/>
             <rect x="132" y="136" width="44" height="36" rx="6" class="svg-block-accent"/>
@@ -332,7 +461,6 @@ window.DIAGRAMS = (function () {
             <text x="224" y="116" text-anchor="middle" class="svg-block-accent-text">-1</text>
             <line x1="224" y1="88" x2="224" y2="66" class="svg-wire" marker-end="url(#arrB2)"/>
 
-            <!-- Stage 2 feedback from y(n) -->
             <circle cx="446" cy="46" r="3.5" class="svg-junction"/>
             <line x1="446" y1="46" x2="446" y2="84" class="svg-wire" marker-end="url(#arrB2)"/>
             <polygon points="446,122 424,88 468,88" class="svg-block-accent"/>
@@ -349,11 +477,14 @@ window.DIAGRAMS = (function () {
 
   return {
     continuousSine,
+    discreteSineNeutral,
     sampledSine50Hz,
     shiftLeftPlots,
     flipShiftPlots,
     blockDiagramDe2Q14,
     blockDiagramDe2Q15,
+    blockDiagramFir3Delay,
+    blockDiagramIirDirect1,
     blockDiagramBtkt1,
     blockDiagramBtkt2,
   };
