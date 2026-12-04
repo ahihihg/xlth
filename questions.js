@@ -1285,9 +1285,321 @@ window.QUESTIONS = [
     explanation:
       '• $x(n) = \\{1, 1, 1\\}$ ($n = 0..2$) và $h(n) = \\{1, 1, 2, 1\\}$ ($n = 0..3$).<br>• Tính $y(n) = h(n) + h(n-1) + h(n-2)$ trên $n = 0..5$: $y(0)=1,\\; y(1)=2,\\; y(2)=4,\\; y(3)=4,\\; y(4)=3,\\; y(5)=1$.<br>(Kiểm tra tổng: $\\sum y(n) = 15 = 3 \\times 5$.)',
   },
+  {
+    id: 'C1-69',
+    source: 'Slide BT Chương 1 - Bài 1 & 2 (Tr. 1–2)',
+    chapter: 1,
+    section: '1.3',
+    topic: '1.3 Phép dịch & đảo trục tín hiệu',
+    question:
+      'Cho tín hiệu $x(n)$ như hình vẽ. Câu (a): thực hiện phép trễ $2$ mẫu được $x_1(n)$, sau đó đảo trục được $x_2(n)$. Câu (b): thực hiện đảo trục được $x_3(n)$, sau đó trễ $2$ mẫu được $x_4(n)$. Hỏi biểu thức đúng và mối quan hệ giữa $x_2(n)$ và $x_4(n)$?',
+    diagram: 'stemSlide1P1',
+    options: [
+      '$x_2(n) = x(-n-2)$ và $x_4(n) = x(-n+2)$; hai tín hiệu khác nhau ($x_4(n) = x_2(n-4)$)',
+      '$x_2(n) = x(-n+2)$ và $x_4(n) = x(-n-2)$; hai tín hiệu bằng nhau với mọi $n$',
+      '$x_2(n) = x(-n-2)$ và $x_4(n) = x(-n+2)$; hai tín hiệu bằng nhau với mọi $n$',
+      '$x_2(n) = x(n-2)$ và $x_4(n) = x(-n-2)$; hai tín hiệu đối xứng nhau qua $n = 0$',
+    ],
+    correct: 0,
+    explanation:
+      'Đọc các mẫu khác $0$ của $x(n)$ ($n \\in [-3, 4]$): $x(n) = \\{2, 2, 2, \\underline{0}, 1, 2, 3, 4\\}$.<br>• **Câu (a):** Trễ $2$ mẫu (dịch phải $2$ đơn vị): $x_1(n) = x(n-2) = \\{2, \\underline{2}, 2, 0, 1, 2, 3, 4\\}$ ($n \\in [-1, 6]$). Đảo trục $x_1(n)$ (lấy đối xứng qua $n = 0$): $$x_2(n) = x_1(-n) = x(-n-2) = \\{4, 3, 2, 1, 0, 2, \\underline{2}, 2\\} \\quad (n \\in [-6, 1])$$• **Câu (b):** Đảo trục $x(n)$: $x_3(n) = x(-n) = \\{4, 3, 2, 1, \\underline{0}, 2, 2, 2\\}$ ($n \\in [-4, 3]$). Trễ $2$ mẫu trên $x_3(n)$ (dịch phải $2$ đơn vị): $$x_4(n) = x_3(n-2) = x(-(n-2)) = x(-n+2) = \\{4, 3, \\underline{2}, 1, 0, 2, 2, 2\\} \\quad (n \\in [-2, 5])$$• **So sánh & Nhận xét (Bài 1c & Bài 2):** Phép dịch thời gian $x(n-2)$ làm dịch phải tín hiệu đi $2$ mẫu (làm trễ), phép đảo trục $x(-n)$ lấy đối xứng qua gốc $n = 0$. Hai phép toán này **không giao hoán** nên $x_2(n) \\neq x_4(n)$, thực tế $x_4(n) = x_2(n-4)$ (dịch phải $x_2$ thêm $4$ mẫu).',
+  },
+  {
+    id: 'C1-70',
+    source: 'Slide BT Chương 1 (Tr. 14a–f)',
+    chapter: 1,
+    section: '1.3',
+    topic: '1.3 Biến đổi biến độc lập',
+    question:
+      'Cho tín hiệu rời rạc $x(n)$ như hình vẽ. Hãy xác định dãy giá trị của $y_1(n) = x(2n)$ và $y_2(n) = x(2n+2)$:',
+    diagram: 'stemSlide1P14',
+    options: [
+      '$x(2n) = \\{-1,\\, 0.5,\\, \\underline{1},\\, 1\\}$ ($n \\in [-2, 1]$); $x(2n+2) = \\{-1,\\, 0.5,\\, 1,\\, \\underline{1}\\}$ ($n \\in [-3, 0]$)',
+      '$x(2n) = \\{-1,\\, 0.5,\\, \\underline{1},\\, 0.5\\}$ ($n \\in [-2, 1]$); $x(2n+2) = \\{-1,\\, \\underline{0.5},\\, 1,\\, 1\\}$ ($n \\in [-1, 2]$)',
+      '$x(2n) = \\{-0.5,\\, 1,\\, \\underline{1},\\, 0.5\\}$ ($n \\in [-2, 1]$); $x(2n+2) = \\{-1,\\, 0.5,\\, 1,\\, \\underline{1}\\}$ ($n \\in [-3, 0]$)',
+      '$x(2n) = \\{-1,\\, 0.5,\\, \\underline{1},\\, 1\\}$ ($n \\in [-2, 1]$); $x(2n+2) = \\{-1,\\, 0.5,\\, \\underline{1},\\, 1\\}$ ($n \\in [0, 3]$)',
+    ],
+    correct: 0,
+    explanation:
+      'Đọc mẫu khác $0$ của $x(n)$ ($n \\in [-4, 3]$): $x(n) = \\{-1,\\, -0.5,\\, 0.5,\\, 1,\\, \\underline{1},\\, 1,\\, 1,\\, 0.5\\}$.<br>• **a) $x(n-5)$:** Dịch phải $5$ mẫu $\\Rightarrow n \\in [1, 8]$: $x(n-5) = \\{-1, -0.5, 0.5, 1, 1, 1, 1, 0.5\\}$.<br>• **b) $x(4-n) = x(-(n-4))$:** Đảo trục rồi dịch phải $4$ mẫu $\\Rightarrow n \\in [1, 8]$: $\\{0.5, 1, 1, 1, 1, 0.5, -0.5, -1\\}$.<br>• **c) $x(2n)$ (giảm mẫu $2$ lần):** Chỉ giữ các chỉ số $2n$ là bội của $2$ ($x(-4)=-1,\\; x(-2)=0.5,\\; x(0)=1,\\; x(2)=1$) $\\Rightarrow x(2n) = \\{-1,\\, 0.5,\\, \\underline{1},\\, 1\\}$ tại $n = -2, -1, 0, 1$.<br>• **d) $x(2n+2) = x(2(n+1))$:** Dịch trái $1$ mẫu từ $x(2n)$ $\\Rightarrow n = -3, -2, -1, 0$: $x(2n+2) = \\{-1,\\, 0.5,\\, 1,\\, \\underline{1}\\}$.<br>• **e) $x(n)u(2-n)$:** Giữ phần $n \\le 2$, tức $\\{-1, -0.5, 0.5, 1, \\underline{1}, 1, 1\\}$ ($n \\in [-4, 2]$).<br>• **f) $x(n-2)u(3-n)$:** $x(n-2)$ dịch sang $[-2, 5]$, cắt bởi $n \\le 3$ còn $\\{-1, -0.5, \\underline{0.5}, 1, 1, 1\\}$ ($n \\in [-2, 3]$).',
+  },
+  {
+    id: 'C1-71',
+    source: 'Slide BT Chương 1 (Tr. 14g–i)',
+    chapter: 1,
+    section: '1.3',
+    topic: '1.3 Biểu diễn tín hiệu qua xung & bước',
+    question:
+      'Với cùng tín hiệu $x(n)$ ở hình trên, kết quả đúng của ba tín hiệu $g(n) = x(n-3)\\delta(n-2)$, $h(n) = \\dfrac{1}{2}x(n) + \\dfrac{1}{2}(-1)^n x(n)$ và $q(n) = x\\big((n-1)^2\\big)$ là:',
+    diagram: 'stemSlide1P14',
+    options: [
+      '$g(n) = \\delta(n-2)$; $h(n)$ chỉ giữ các mẫu $n$ lẻ; $q(n) = \\delta(n) + \\delta(n-1) + \\delta(n-2)$',
+      '$g(n) = \\delta(n-2)$; $h(n)$ chỉ giữ các mẫu $n$ chẵn ($\\{-1,\\, 0.5,\\, 1,\\, 1\\}$ tại $n=-4,-2,0,2$); $q(n) = \\delta(n) + \\delta(n-1) + \\delta(n-2)$',
+      '$g(n) = 0.5\\,\\delta(n-2)$; $h(n)$ chỉ giữ các mẫu $n$ chẵn; $q(n) = \\delta(n-1) + 0.5\\,\\delta(n-3)$',
+      '$g(n) = \\delta(n-3)$; $h(n) = x(n)$; $q(n) = \\delta(n-1) + \\delta(n-2)$',
+    ],
+    correct: 1,
+    explanation:
+      '• **g) $g(n) = x(n-3)\\delta(n-2)$:** Xung $\\delta(n-2)$ chỉ bằng $1$ tại $n = 2$, nên thay $n = 2$ vào $x(n-3)$: $$g(n) = x(2-3)\\delta(n-2) = x(-1)\\delta(n-2) = 1\\cdot\\delta(n-2) = \\delta(n-2)$$• **h) $h(n) = \\dfrac{1 + (-1)^n}{2}x(n)$:** Khi $n$ chẵn, $\\frac{1+1}{2} = 1 \\Rightarrow h(n) = x(n)$; khi $n$ lẻ, $\\frac{1-1}{2} = 0 \\Rightarrow h(n) = 0$. Vậy $h(n)$ chỉ giữ các mẫu tại $n$ chẵn: $h(-4)=-1,\\; h(-2)=0.5,\\; h(0)=1,\\; h(2)=1$.<br>• **i) $q(n) = x\\big((n-1)^2\\big)$:** Thử lần lượt $(n-1)^2 \\ge 0$:<br>– $(n-1)^2 = 0 \\iff n = 1$: $q(1) = x(0) = 1$.<br>– $(n-1)^2 = 1 \\iff n = 0$ hoặc $n = 2$: $q(0) = q(2) = x(1) = 1$.<br>– Với $n \\notin \\{0, 1, 2\\}$, $(n-1)^2 \\ge 4$, mà $x(k) = 0\\; \\forall k \\ge 4 \\Rightarrow q(n) = 0$.<br>Suy ra $q(n) = \\delta(n) + \\delta(n-1) + \\delta(n-2)$.',
+  },
+  {
+    id: 'C1-72',
+    source: 'Slide BT Chương 1 - Bài 1 (Tr. 3a–e)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Đáp ứng hệ thống trên miền thời gian',
+    question:
+      'Cho tín hiệu vào $x(n) = |n|$ với $-3 \\le n \\le 3$ (bằng $0$ ngoài đoạn này). Tính giá trị đáp ứng tại $n = -2, -1, 0, 1, 2$ của bộ lọc trung bình trượt $y_d(n) = \\dfrac{1}{3}[x(n+1)+x(n)+x(n-1)]$ và bộ lọc cực đại $y_e(n) = \\max[x(n+1), x(n), x(n-1)]$',
+    options: [
+      '$y_d(n)$: $\\{2,\\, 1,\\, \\frac{2}{3},\\, 1,\\, 2\\}$; $y_e(n)$: $\\{3,\\, 2,\\, 1,\\, 2,\\, 3\\}$',
+      '$y_d(n)$: $\\{2,\\, \\frac{2}{3},\\, 0,\\, \\frac{2}{3},\\, 2\\}$; $y_e(n)$: $\\{3,\\, 2,\\, 0,\\, 2,\\, 3\\}$',
+      '$y_d(n)$: $\\{\\frac{5}{3},\\, 1,\\, \\frac{2}{3},\\, 1,\\, \\frac{5}{3}\\}$; $y_e(n)$: $\\{3,\\, 3,\\, 1,\\, 3,\\, 3\\}$',
+      '$y_d(n)$: $\\{2,\\, 1,\\, \\frac{1}{3},\\, 1,\\, 2\\}$; $y_e(n)$: $\\{3,\\, 2,\\, 2,\\, 2,\\, 3\\}$',
+    ],
+    correct: 0,
+    explanation:
+      'Tín hiệu vào trên đoạn $n \\in [-3, 3]$ là $x(n) = \\{3, 2, 1, \\underline{0}, 1, 2, 3\\}$. Kết quả từng câu (a)–(e) trên $n \\in [-4, 4]$:<br>• **a) $y_a(n) = x(n)$:** $\\{0, 3, 2, 1, \\underline{0}, 1, 2, 3, 0\\}$.<br>• **b) $y_b(n) = x(n-1)$:** dịch phải $1$ mẫu ($n \\in [-2, 4]$): $\\{3, 2, \\underline{1}, 0, 1, 2, 3\\}$.<br>• **c) $y_c(n) = x(n+1)$:** dịch trái $1$ mẫu ($n \\in [-4, 2]$): $\\{3, 2, 1, 0, \\underline{1}, 2, 3\\}$.<br>• **d) $y_d(n) = \\frac{1}{3}[x(n+1)+x(n)+x(n-1)]$:** Tại $n=-4..4$ lần lượt là $\\{1,\\, \\frac{5}{3},\\, 2,\\, 1,\\, \\underline{\\frac{2}{3}},\\, 1,\\, 2,\\, \\frac{5}{3},\\, 1\\}$. Riêng tại $n=-2..2$ là $\\{2,\\, 1,\\, \\frac{2}{3},\\, 1,\\, 2\\}$.<br>• **e) $y_e(n) = \\max[x(n+1), x(n), x(n-1)]$:** Tại $n=-4..4$ là $\\{3, 3, 3, 2, \\underline{1}, 2, 3, 3, 3\\}$. Riêng tại $n=-2..2$ là $\\{3, 2, 1, 2, 3\\}$. *(Slide trang 4 minh họa phép trượt cửa sổ cho phần d/b/c.)*',
+  },
+  {
+    id: 'C1-73',
+    source: 'Slide BT Chương 1 - Bài 1 (Tr. 3f)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Bộ tích lũy tín hiệu',
+    question:
+      'Với tín hiệu vào $x(n) = |n|$ khi $-3 \\le n \\le 3$ (bằng $0$ với mọi $n$ còn lại), đáp ứng của bộ tích lũy $y(n) = \\sum\\limits_{k=-\\infty}^{n} x(k)$ là:',
+    options: [
+      '$y(n) = 0$ ($n \\le -4$); $y(-3..2) = \\{3, 5, 6, 6, 7, 9\\}$; và $y(n) = 12$ với mọi $n \\ge 3$',
+      '$y(n) = 0$ ($n \\le -4$); $y(-3..3) = \\{3, 5, 6, 6, 7, 9, 12\\}$; và $y(n) = 0$ với mọi $n \\ge 4$',
+      '$y(n) = 0$ ($n \\le -4$); $y(-3..2) = \\{3, 2, 1, 0, 1, 2\\}$; và $y(n) = 3$ với mọi $n \\ge 3$',
+      '$y(n) = 0$ ($n \\le -4$); $y(-3..2) = \\{3, 5, 6, 7, 8, 10\\}$; và $y(n) = 13$ với mọi $n \\ge 3$',
+    ],
+    correct: 0,
+    explanation:
+      'Cộng dồn giá trị của $x(k) = \\{3, 2, 1, \\underline{0}, 1, 2, 3\\}$ từ trái sang phải:<br>• $n \\le -4$: $y(n) = 0$.<br>• $n = -3$: $y(-3) = 3$.<br>• $n = -2$: $y(-2) = 3 + 2 = 5$.<br>• $n = -1$: $y(-1) = 5 + 1 = 6$.<br>• $n = 0$: $y(0) = 6 + 0 = 6$.<br>• $n = 1$: $y(1) = 6 + 1 = 7$.<br>• $n = 2$: $y(2) = 7 + 2 = 9$.<br>• $n \\ge 3$: $y(3) = 9 + 3 = 12$, và vì $x(k) = 0\\; \\forall k \\ge 4$ nên $y(n) = 12$ không đổi với mọi $n \\ge 3$.',
+  },
+  {
+    id: 'C1-74',
+    source: 'Slide BT Chương 1 - Bài 2 (Tr. 5)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Kiểm tra tính tuyến tính của hệ thống',
+    question:
+      'Cho 5 hệ thống rời rạc biểu diễn bởi phương trình vào-ra: (a) $y(n) = n\\,x(n)$; (b) $y(n) = x(n^2)$; (c) $y(n) = x^2(n)$; (d) $y(n) = A x(n) + B$ ($B \\neq 0$); (e) $y(n) = e^{x(n)}$. Những hệ thống nào có tính **tuyến tính**?',
+    options: [
+      'Chỉ (a) và (b)',
+      'Chỉ (a), (b) và (d)',
+      'Chỉ (a) và (c)',
+      'Chỉ (a)',
+    ],
+    correct: 0,
+    explanation:
+      'Kiểm tra nguyên lý xếp chồng $T\\{a_1 x_1(n) + a_2 x_2(n)\\} \\stackrel{?}{=} a_1 y_1(n) + a_2 y_2(n)$:<br>• **(a) $y(n) = nx(n)$:** $T\\{a_1 x_1 + a_2 x_2\\} = n[a_1 x_1(n) + a_2 x_2(n)] = a_1 y_1(n) + a_2 y_2(n)$ $\\Rightarrow$ **Tuyến tính** *(dù biến đổi theo thời gian)*.<br>• **(b) $y(n) = x(n^2)$:** $T\\{a_1 x_1 + a_2 x_2\\} = a_1 x_1(n^2) + a_2 x_2(n^2) = a_1 y_1(n) + a_2 y_2(n)$ $\\Rightarrow$ **Tuyến tính**.<br>• **(c) $y(n) = x^2(n)$:** $(a_1 x_1 + a_2 x_2)^2$ có số hạng chéo $2a_1 a_2 x_1 x_2$ $\\Rightarrow$ **Phi tuyến**.<br>• **(d) $y(n) = Ax(n) + B$ ($B \\neq 0$):** Nếu $x(n) \\equiv 0$ thì $y(n) = B \\neq 0$ (vi phạm $T\\{0\\} = 0$) $\\Rightarrow$ **Phi tuyến** *(hệ affine)*.<br>• **(e) $y(n) = e^{x(n)}$:** $T\\{0\\} = e^0 = 1 \\neq 0$ $\\Rightarrow$ **Phi tuyến**.',
+  },
+  {
+    id: 'C1-75',
+    source: 'Slide BT Chương 1 - Bài 3 (Tr. 6)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Tính tổng chập',
+    question:
+      'Biết một hệ thống TTBB có đáp ứng xung $h(n) = 1 - \\dfrac{n}{4}$ khi $0 \\le n \\le 4$ (bằng $0$ với các giá trị còn lại) và tín hiệu vào $x(n) = \\text{rect}_3(n)$. Tính đáp ứng ra $y(n) = x(n) * h(n)$:',
+    options: [
+      '$y(n) = \\{\\underline{1},\\, 1.75,\\, 2.25,\\, 1.5,\\, 0.75,\\, 0.25\\}$ (tại $n = 0, 1, 2, 3, 4, 5$)',
+      '$y(n) = \\{\\underline{1},\\, 1.75,\\, 2.25,\\, 1.5,\\, 0.75\\}$ (tại $n = 0, 1, 2, 3, 4$)',
+      '$y(n) = \\{\\underline{1},\\, 1.5,\\, 2.25,\\, 1.75,\\, 0.75,\\, 0.25\\}$ (tại $n = 0, 1, 2, 3, 4, 5$)',
+      '$y(n) = \\{\\underline{1},\\, 1.75,\\, 2.5,\\, 1.5,\\, 0.75,\\, 0.25\\}$ (tại $n = 0, 1, 2, 3, 4, 5$)',
+    ],
+    correct: 0,
+    explanation:
+      '• Liệt kê mẫu: $h(n) = \\{\\underline{1},\\, 0.75,\\, 0.5,\\, 0.25,\\, 0\\}$ ($n = 0..4$) và $x(n) = \\text{rect}_3(n) = \\{\\underline{1},\\, 1,\\, 1\\}$ ($n = 0..2$).<br>• Vì $y(n) = h(n) + h(n-1) + h(n-2)$:<br>– $y(0) = h(0) = 1$<br>– $y(1) = h(1) + h(0) = 0.75 + 1 = 1.75$<br>– $y(2) = h(2) + h(1) + h(0) = 0.5 + 0.75 + 1 = 2.25$<br>– $y(3) = h(3) + h(2) + h(1) = 0.25 + 0.5 + 0.75 = 1.5$<br>– $y(4) = h(4) + h(3) + h(2) = 0 + 0.25 + 0.5 = 0.75$<br>– $y(5) = h(4) + h(3) = 0.25$; với $n \\ge 6$ hoặc $n < 0$, $y(n) = 0$.<br>*(Kiểm tra tổng: $\\sum y(n) = 7.5 = 2.5 \\times 3 = \\sum h \\cdot \\sum x$.)*',
+  },
+  {
+    id: 'C1-76',
+    source: 'Slide BT Chương 1 - Bài 4 (Tr. 7)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Đáp ứng xung hệ ghép nối tiếp & song song',
+    question:
+      'Tìm đáp ứng xung $h(n)$ của hệ thống như hình vẽ với $h_1(n) = 1 - \\dfrac{n}{2}$ ($0 \\le n \\le 2$, ngoài ra bằng $0$), $h_2(n) = \\dfrac{1}{2}\\delta(n-1) + u(n-2) + u(n-4)$ và $h_3(n) = \\text{rect}_3(n)$:',
+    diagram: 'blockDiagramSlide1Bt4',
+    options: [
+      '$h(n) = \\{1,\\, 2,\\, 3,\\, 3,\\, 4,\\, 5,\\, 6,\\, 6,\\, 6,\\, \\dots\\}$ với $n \\ge 0$ (bằng $0$ với $n < 0$)',
+      '$h(n) = \\{1,\\, 2,\\, 3,\\, 4,\\, 5,\\, 6,\\, 6,\\, 6,\\, \\dots\\}$ với $n \\ge 0$ (bằng $0$ với $n < 0$)',
+      '$h(n) = \\{1,\\, 1.5,\\, 2.5,\\, 3,\\, 4,\\, 5,\\, 6,\\, 6,\\, \\dots\\}$ với $n \\ge 0$ (bằng $0$ với $n < 0$)',
+      '$h(n) = \\{1,\\, 2,\\, 3,\\, 3,\\, 3,\\, 3,\\, \\dots\\}$ với $n \\ge 0$ (bằng $0$ với $n < 0$)',
+    ],
+    correct: 0,
+    explanation:
+      '• Tính cụm song song $g(n) = h_1(n) + h_2(n)$:<br>– $h_1(n) = \\delta(n) + 0.5\\,\\delta(n-1)$ (do $h_1(2) = 1 - 2/2 = 0$).<br>– Suy ra $g(n) = \\delta(n) + \\delta(n-1) + u(n-2) + u(n-4) = u(n) + u(n-4) = \\{1, 1, 1, 1, 2, 2, 2, \\dots\\}$ ($n \\ge 0$).<br>• Lấy tổng chập với $h_3(n) = \\text{rect}_3(n) = \\delta(n) + \\delta(n-1) + \\delta(n-2)$: $$h(n) = g(n) + g(n-1) + g(n-2)$$ Tính từng mẫu: $h(0)=1,\\; h(1)=2,\\; h(2)=3,\\; h(3)=3,\\; h(4)=4,\\; h(5)=5$, và từ $n \\ge 6$ trở đi $h(n) = 2+2+2 = 6$.',
+  },
+  {
+    id: 'C1-77',
+    source: 'Slide BT Chương 1 - Bài 1 (Tr. 8)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Đáp ứng xung & tính nhân quả',
+    question:
+      'Tính đáp ứng xung $h(n)$ và khảo sát tính nhân quả của các hệ sau (riêng hệ d biết trước nhân quả): (a) $y(n) = 2x(n) + 3x(n-1)$; (b) $y(n) = 4x(n+1) + 5x(n+2)$; (c) $y(n) = 4x(n+1) + 2x(n) + 3x(n-1)$; (d) $y(n) - ay(n-1) = x(n)$:',
+    options: [
+      '(a) $h(n)=2\\delta(n)+3\\delta(n-1)$ (nhân quả); (d) $h(n)=a^n u(n)$ (nhân quả); (b) và (c) không nhân quả',
+      '(a) $h(n)=2\\delta(n)+3\\delta(n-1)$ và (b) $h(n)=4\\delta(n+1)+5\\delta(n+2)$ đều nhân quả; (c) và (d) không nhân quả',
+      '(a) và (c) nhân quả; (b) và (d) không nhân quả',
+      'Chỉ duy nhất hệ (a) là nhân quả vì không có hồi tiếp',
+    ],
+    correct: 0,
+    explanation:
+      'Thay $x(n) = \\delta(n)$ và kiểm tra điều kiện hệ TTBB nhân quả ($h(n) = 0\\; \\forall n < 0$):<br>• **(a)** $h(n) = 2\\delta(n) + 3\\delta(n-1)$: bằng $0$ với mọi $n < 0 \\Rightarrow$ **Nhân quả**.<br>• **(b)** $h(n) = 4\\delta(n+1) + 5\\delta(n+2)$: khác $0$ tại $n = -1, -2 \\Rightarrow$ **Không nhân quả**.<br>• **(c)** $h(n) = 4\\delta(n+1) + 2\\delta(n) + 3\\delta(n-1)$: khác $0$ tại $n = -1 \\Rightarrow$ **Không nhân quả**.<br>• **(d)** Vì hệ nhân quả nên $y(n) = 0\\; \\forall n < 0$ khi $x(n) = \\delta(n)$. Truy hồi: $h(0)=1,\\; h(1)=a,\\; h(2)=a^2,\\dots \\Rightarrow h(n) = a^n u(n)$ $\\Rightarrow$ **Nhân quả**.',
+  },
+  {
+    id: 'C1-78',
+    source: 'Slide BT Chương 1 - Bài 2 (Tr. 9)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Điều kiện ổn định BIBO',
+    question:
+      'Tìm điều kiện của tham số để các hệ thống sau ổn định: (a) Hệ nhân quả $y(n) - ay(n-1) = x(n)$; (b) Hệ có đáp ứng xung $h(n) = a^n$ ($n \\ge 0$) và $h(n) = b^n$ ($n < 0$):',
+    options: [
+      'Câu (a): $|a| < 1$; Câu (b): $|a| < 1$ và $|b| > 1$',
+      'Câu (a): $|a| \\le 1$; Câu (b): $|a| < 1$ và $|b| < 1$',
+      'Câu (a): $|a| > 1$; Câu (b): $|a| > 1$ và $|b| < 1$',
+      'Câu (a): $|a| < 1$; Câu (b): $|a| > 1$ và $|b| > 1$',
+    ],
+    correct: 0,
+    explanation:
+      'Áp dụng điều kiện cần và đủ để hệ TTBB ổn định BIBO: $\\sum_{n=-\\infty}^{\\infty} |h(n)| < \\infty$.<br>• **Câu (a):** Hệ nhân quả nên $h(n) = a^n u(n)$. Khi đó $\\sum_{n=0}^{\\infty} |a|^n$ hội tụ $\\iff |a| < 1$ (tổng bằng $\\frac{1}{1-|a|}$).<br>• **Câu (b):** Tách tổng thành hai phía: $$\\sum_{n=-\\infty}^{\\infty} |h(n)| = \\sum_{n=0}^{\\infty} |a|^n + \\sum_{n=-\\infty}^{-1} |b|^n = \\sum_{n=0}^{\\infty} |a|^n + \\sum_{m=1}^{\\infty} |b|^{-m}$$ Tổng thứ nhất hội tụ $\\iff |a| < 1$; tổng thứ hai hội tụ $\\iff |b|^{-1} < 1 \\iff |b| > 1$.',
+  },
+  {
+    id: 'C1-79',
+    source: 'Slide BT Chương 1 - Bài 3 (Tr. 10)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Các hệ thống TTBB cơ bản & hệ đảo',
+    question:
+      'Xét 5 hệ TTBB ($n_d, M_1, M_2 > 0$): ① $h_1[n]=\\delta[n-n_d]$; ② $h_2[n]=\\frac{1}{M_1+M_2+1}\\sum_{k=-M_1}^{M_2}\\delta[n-k]$; ③ $h_3[n]=\\sum_{k=-\\infty}^{n}\\delta[k]$; ④ $h_4[n]=\\delta[n+1]-\\delta[n]$; ⑤ $h_5[n]=\\delta[n]-\\delta[n-1]$. Phát biểu nào sau đây **đúng**?',
+    options: [
+      'Hệ ①, ⑤ vừa ổn định vừa nhân quả; hệ ③ nhân quả nhưng không ổn định và là hệ đảo của ⑤; ghép nối tiếp ① ($n_d=1$) với ④ cho ra ⑤',
+      'Cả 5 hệ đều ổn định và nhân quả; ghép nối tiếp ① ($n_d=1$) với ⑤ cho ra ④',
+      'Hệ ② và ④ nhân quả; hệ ③ vừa ổn định vừa nhân quả',
+      'Hệ ③ là hệ đảo của ④; hệ ① chỉ ổn định khi $n_d = 1$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Xét từng hệ:**<br>– ① $\\delta[n-n_d]$ ($n_d > 0$): $\\sum|h_1|=1 < \\infty$ (**ổn định**), bằng $0$ với $n<0$ (**nhân quả**).<br>– ② Trung bình trượt trên $[-M_1, M_2]$ ($M_1 > 0$): **ổn định** (tổng $= 1$), **không nhân quả** vì $h_2[-M_1] \\neq 0$.<br>– ③ $h_3[n] = u[n]$: **nhân quả**, nhưng $\\sum_{n=0}^{\\infty} 1 = \\infty$ (**không ổn định**).<br>– ④ $\\delta[n+1]-\\delta[n]$: **ổn định** ($\\sum|h_4|=2$), **không nhân quả** (tại $n=-1$).<br>– ⑤ $\\delta[n]-\\delta[n-1]$: **ổn định** ($\\sum|h_5|=2$) và **nhân quả**.<br>• **Chứng minh ghép nối tiếp ($n_d = 1$):** $$h_1[n] * h_4[n] = \\delta[n-1] * (\\delta[n+1]-\\delta[n]) = \\delta[n] - \\delta[n-1] = h_5[n]$$• **Chứng minh hệ đảo:** $$h_3[n] * h_5[n] = u[n] * (\\delta[n]-\\delta[n-1]) = u[n] - u[n-1] = \\delta[n]$$ (Tức mắc nối tiếp ③ và ⑤ thu được hệ đồng nhất $y[n]=x[n]$, nên ③ là hệ đảo của ⑤.)',
+  },
+  {
+    id: 'C1-80',
+    source: 'Slide BT Chương 1 - Bài 1 & 2 (Tr. 11–12)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Tổng chập hệ ghép nối tiếp',
+    question:
+      'Cho hai hệ TTBB mắc nối tiếp có $h_1(n) = \\delta(n) - \\delta(n-3)$ và $h_2(n) = (0.8)^n u(n)$ với tín hiệu vào $x(n) = u(n)$. Tìm đáp ứng $y(n)$ của hệ (tính theo cả 2 cách: chập tuần tự qua $w(n)$ hoặc tìm $h_{tđ}(n) = h_1(n)*h_2(n)$):',
+    options: [
+      '$y(0) = 1,\\; y(1) = 1.8$, và $y(n) = 2.44\\,(0.8)^{n-2}$ với mọi $n \\ge 2$ (bằng $0$ với $n < 0$)',
+      '$y(n) = 5\\big[1 - (0.8)^{n+1}\\big]u(n)$ với mọi $n \\ge 0$',
+      '$y(0) = 1,\\; y(1) = 1.8$, và $y(n) = 2.44\\,(0.8)^n$ với mọi $n \\ge 2$ (bằng $0$ với $n < 0$)',
+      '$y(0) = 1,\\; y(1) = 0.8,\\; y(2) = 0.64$, và $y(n) = 0$ với mọi $n \\ge 3$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Cách 1 (Chập tuần tự):**<br>1) $w(n) = x(n) * h_1(n) = u(n) - u(n-3) = \\delta(n) + \\delta(n-1) + \\delta(n-2)$.<br>2) $y(n) = w(n) * h_2(n) = h_2(n) + h_2(n-1) + h_2(n-2)$:<br>– $n < 0$: $y(n) = 0$; $n = 0$: $y(0) = 1$; $n = 1$: $y(1) = 0.8 + 1 = 1.8$.<br>– $n \\ge 2$: $y(n) = (0.8)^n + (0.8)^{n-1} + (0.8)^{n-2} = (0.8^2 + 0.8 + 1)(0.8)^{n-2} = 2.44\\,(0.8)^{n-2}$.<br>• **Cách 2 (Tìm $h_{tđ}(n)$ trước):**<br>$h_{tđ}(n) = h_2(n) - h_2(n-3)$. Khi lấy tổng chập với $x(n) = u(n)$:<br>$y(n) = \\sum_{k=0}^{n} h_{tđ}(k) = \\sum_{k=0}^{n} (0.8)^k - \\sum_{k=0}^{n-3} (0.8)^k$. Với $n \\ge 2$, chỉ còn $3$ số hạng cuối $\\sum_{k=n-2}^{n} (0.8)^k = 2.44\\,(0.8)^{n-2}$, trùng khớp hoàn toàn Cách 1.<br>*(Ghi chú Bài 2 trang 12: Cả 3 hệ $\\delta(n+2)$ với $\\sum=1$, $(1/2)^n u(n)$ với $\\sum=2$, và $2^n u(-n)$ với $\\sum_{n=-\\infty}^{0} 2^n = \\sum_{m=0}^{\\infty} (1/2)^m = 2 < \\infty$ đều ổn định.)*',
+  },
+  {
+    id: 'C1-81',
+    source: 'Slide BT Chương 1 (Tr. 13)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Ghép nối tiếp phương trình sai phân',
+    question:
+      'Hệ $S$ thu được bằng cách mắc nối tiếp $S_1: y_1(n) = 2x_1(n) + 4x_1(n-1)$ theo sau bởi $S_2: y_2(n) = x_2(n-2) + \\dfrac{1}{2}x_2(n-3)$. Hỏi quan hệ vào-ra của $S$ và quan hệ này có thay đổi nếu đổi thứ tự thành $S_2$ trước $S_1$ sau không?',
+    options: [
+      '$y(n) = 2x(n-2) + 5x(n-3) + 2x(n-4)$; không thay đổi khi đổi thứ tự vì $S_1, S_2$ đều là hệ TTBB',
+      '$y(n) = 2x(n-2) + 4x(n-3) + 2x(n-4)$; có thay đổi khi đổi thứ tự',
+      '$y(n) = 2x(n-2) + 5x(n-3) + 2x(n-4)$; có thay đổi khi đổi thứ tự',
+      '$y(n) = 2x(n) + 5x(n-1) + 2x(n-2)$; không thay đổi khi đổi thứ tự',
+    ],
+    correct: 0,
+    explanation:
+      '• **Câu (a):** Đặt $x_1(n) = x(n)$ và $x_2(n) = y_1(n) = 2x(n) + 4x(n-1)$. Thay vào phương trình của $S_2$: $$\\begin{aligned} y(n) &= y_1(n-2) + \\frac{1}{2}y_1(n-3) \\\\ &= [2x(n-2) + 4x(n-3)] + \\frac{1}{2}[2x(n-3) + 4x(n-4)] \\\\ &= 2x(n-2) + 5x(n-3) + 2x(n-4) \\end{aligned}$$• **Câu (b):** Cả $S_1$ và $S_2$ đều là hệ thống tuyến tính bất biến (TTBB) có $h_1(n) = 2\\delta(n)+4\\delta(n-1)$ và $h_2(n) = \\delta(n-2)+\\frac{1}{2}\\delta(n-3)$. Do phép tổng chập có **tính giao hoán** ($h_1 * h_2 = h_2 * h_1$) nên quan hệ vào-ra **không thay đổi** khi đảo thứ tự $S_2$ trước $S_1$.',
+  },
+  {
+    id: 'C1-82',
+    source: 'Slide BT Chương 1 (Tr. 15)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Tổng chập các xung rời rạc',
+    question:
+      'Cho $x(n) = \\delta(n) + 2\\delta(n-1) - 3\\delta(n-3)$ và $h(n) = 3\\delta(n+1) + 3\\delta(n-1)$. Kết quả của $y_1(n) = x(n) * h(n)$ và $y_2(n) = x(n+2) * h(n)$ là:',
+    options: [
+      '$y_1(n) = 3\\delta(n+1) + 6\\delta(n) + 3\\delta(n-1) - 3\\delta(n-2) - 9\\delta(n-4)$ và $y_2(n) = y_1(n+2)$',
+      '$y_1(n) = 3\\delta(n+1) + 6\\delta(n) + 3\\delta(n-1) + 3\\delta(n-2) - 9\\delta(n-4)$ và $y_2(n) = y_1(n-2)$',
+      '$y_1(n) = 3\\delta(n) + 6\\delta(n-1) - 9\\delta(n-3)$ và $y_2(n) = y_1(n+2)$',
+      '$y_1(n) = 3\\delta(n+1) + 6\\delta(n) - 3\\delta(n-2) - 9\\delta(n-4)$ và $y_2(n) = y_1(n+2)$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Câu (a):** Dùng tính chất chập với xung dịch $x(n) * \\delta(n-k) = x(n-k)$: $$\\begin{aligned} y_1(n) &= 3x(n+1) + 3x(n-1) \\\\ &= 3[\\delta(n+1) + 2\\delta(n) - 3\\delta(n-2)] + 3[\\delta(n-1) + 2\\delta(n-2) - 3\\delta(n-4)] \\\\ &= 3\\delta(n+1) + 6\\delta(n) + 3\\delta(n-1) - 3\\delta(n-2) - 9\\delta(n-4) \\end{aligned}$$• **Câu (b):** Do tính bất biến theo thời gian, dịch tín hiệu vào sang trái $2$ mẫu thì đáp ứng ra cũng dịch trái $2$ mẫu: $$y_2(n) = y_1(n+2) = 3\\delta(n+3) + 6\\delta(n+2) + 3\\delta(n+1) - 3\\delta(n) - 9\\delta(n-2)$$',
+  },
+  {
+    id: 'C1-83',
+    source: 'Slide BT Chương 1 - Bài 1 (Tr. 16)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Sơ đồ trực tiếp I, II & số khâu trễ',
+    question:
+      'Xét 2 hệ thống: (a) $y(n)-2y(n-1)+3y(n-2) = x(n)+x(n-1)+2x(n-4)$ và (b) $5y(n)+3y(n-1)+6y(n-4) = x(n)+3x(n-2)+5x(n-3)$. Để vẽ sơ đồ **dạng trực tiếp I** và **dạng trực tiếp II**, mỗi hệ cần ít nhất bao nhiêu phần tử trễ $D$?',
+    options: [
+      'Hệ (a): $6$ (dạng I) và $4$ (dạng II); Hệ (b): $7$ (dạng I) và $4$ (dạng II)',
+      'Hệ (a): $4$ (dạng I) và $2$ (dạng II); Hệ (b): $4$ (dạng I) và $3$ (dạng II)',
+      'Hệ (a): $6$ (dạng I) và $2$ (dạng II); Hệ (b): $7$ (dạng I) và $3$ (dạng II)',
+      'Hệ (a): $5$ (dạng I) và $4$ (dạng II); Hệ (b): $6$ (dạng I) và $4$ (dạng II)',
+    ],
+    correct: 0,
+    explanation:
+      'Với phương trình sai phân bậc tiến $M$ và bậc hồi tiếp $N$, **dạng trực tiếp I** cần $M + N$ khối trễ $D$, còn **dạng trực tiếp II** (chính tắc) gộp chung dây trễ nên chỉ cần $\\max(M, N)$ khối $D$:<br>• **(a)** $M = 4,\\; N = 2 \\Rightarrow$ Trực tiếp I: $6$ khối $D$, Trực tiếp II: $4$ khối $D$. Mã giả dạng II: <code>w = x[n] + 2&#42;w1 - 3&#42;w2; y[n] = w + w1 + 2&#42;w4</code> rồi dịch trạng thái <code>w4=w3; w3=w2; w2=w1; w1=w</code>.<br>• **(b)** Chia $5$: $y(n) = 0.2x(n)+0.6x(n-2)+x(n-3) - 0.6y(n-1) - 1.2y(n-4)$ ($M=3,\\; N=4$) $\\Rightarrow$ Trực tiếp I: $7$ khối $D$, Trực tiếp II: $4$ khối $D$.<br>• **(c)** $2y(n)+6y(n-3)+3y(n-4)=x(n) \\Rightarrow y(n) = 0.5x(n) - 3y(n-3) - 1.5y(n-4)$ ($M=0, N=4 \\Rightarrow$ cả dạng I & II đều dùng $4$ khối $D$).<br>• **(d)** $3y(n) = x(n-1)+3x(n-3)+4x(n-5) \\Rightarrow y(n) = \\frac{1}{3}x(n-1) + x(n-3) + \\frac{4}{3}x(n-5)$ ($M=5, N=0 \\Rightarrow$ cả hai dạng đều dùng $5$ khối $D$).',
+  },
+  {
+    id: 'C1-84',
+    source: 'Slide BT Chương 1 - Bài 2 (Tr. 17)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Đáp ứng xung & ổn định từ sơ đồ khối',
+    question:
+      'Xác định đáp ứng xung $h(n)$ và khảo sát tính ổn định của hệ thống biểu diễn bởi sơ đồ khối sau:',
+    diagram: 'blockDiagramSlide1Bt2',
+    options: [
+      '$h(n) = \\{\\underline{0.5},\\, 1,\\, 1.5,\\, 2,\\, 1.5,\\, 1,\\, 0.5\\}$ ($0 \\le n \\le 6$); hệ thống ổn định',
+      '$h(n) = \\{\\underline{0.5},\\, 1,\\, 1.5,\\, 1.5,\\, 1,\\, 0.5\\}$ ($0 \\le n \\le 5$); hệ thống ổn định',
+      '$h(n) = \\{\\underline{1},\\, 1.5,\\, 2,\\, 2.5,\\, 2,\\, 1.5,\\, 1\\}$ ($0 \\le n \\le 6$); hệ thống không ổn định',
+      '$h(n) = \\{\\underline{0.5},\\, 0.5,\\, 0.5,\\, 0.5\\}$ ($0 \\le n \\le 3$); hệ thống ổn định',
+    ],
+    correct: 0,
+    explanation:
+      'Hệ gồm $2$ tầng FIR mắc nối tiếp:<br>• **Tầng 1 (nửa trái):** $w(n) = x(n) + x(n-1) + x(n-2) + x(n-3) \\Rightarrow h_1(n) = \\{1, 1, 1, 1\\}$ ($0 \\le n \\le 3$).<br>• **Tầng 2 (nửa phải):** $y(n) = 0.5[w(n)+w(n-1)+w(n-2)+w(n-3)] \\Rightarrow h_2(n) = \\{0.5, 0.5, 0.5, 0.5\\}$ ($0 \\le n \\le 3$).<br>• **Đáp ứng xung toàn hệ:** $h(n) = h_1(n) * h_2(n)$ dài $4 + 4 - 1 = 7$ mẫu ($n = 0..6$): $$h(n) = \\{\\underline{0.5},\\, 1,\\, 1.5,\\, 2,\\, 1.5,\\, 1,\\, 0.5\\}$$ Vì $\\sum_{n=-\\infty}^{\\infty} |h(n)| = 8 < \\infty$ nên hệ thống **ổn định**.',
+  },
+  {
+    id: 'C1-85',
+    source: 'Slide BT Chương 1 - Bài 3 (Tr. 18)',
+    chapter: 1,
+    section: '1.4',
+    topic: '1.4 Đáp ứng xung & ổn định hệ hồi tiếp',
+    question:
+      'Xác định đáp ứng xung $h(n)$ và khảo sát tính ổn định của hệ thống biểu diễn bởi sơ đồ khối sau:',
+    diagram: 'blockDiagramSlide1Bt3',
+    options: [
+      '$h(n) = u(n) + u(n-3)$ (tức $1, 1, 1, 2, 2, 2, \\dots$ với $n \\ge 0$); hệ thống không ổn định',
+      '$h(n) = u(n) - u(n-3)$ (tức $\\{1, 1, 1\\}$ tại $n=0,1,2$); hệ thống ổn định',
+      '$h(n) = u(n) + u(n-2)$ (tức $1, 1, 2, 2, \\dots$ với $n \\ge 0$); hệ thống không ổn định',
+      '$h(n) = \\delta(n) + \\delta(n-3)$; hệ thống ổn định',
+    ],
+    correct: 0,
+    explanation:
+      '• **Tầng 1 (nửa trái):** $w(n) = x(n) + x(n-3) \\Rightarrow h_1(n) = \\delta(n) + \\delta(n-3)$.<br>• **Tầng 2 (nửa phải, có hồi tiếp):** $y(n) = w(n) + y(n-1)$ (bộ tích lũy nhân quả) $\\Rightarrow h_2(n) = u(n)$.<br>• **Đáp ứng xung toàn hệ:** $$h(n) = h_1(n) * h_2(n) = u(n) + u(n-3) = \\begin{cases} 0, & n < 0 \\\\ 1, & 0 \\le n \\le 2 \\\\ 2, & n \\ge 3 \\end{cases}$$• **Ổn định:** $\\sum_{n=0}^{\\infty} |h(n)| = 3 + \\sum_{n=3}^{\\infty} 2 = \\infty$ (không hội tụ) $\\Rightarrow$ Hệ thống **không ổn định**.',
+  },
 
   // =========================================================================
-  // CHƯƠNG 2: PHÉP BIẾN ĐỔI FOURIER (14 câu hỏi trắc nghiệm)
+  // CHƯƠNG 2: PHÉP BIẾN ĐỔI FOURIER (36 câu)
   // =========================================================================
 
   // --- Mục 2.1: Phép biến đổi Fourier (DTFT & DFT) (9 câu) ---
@@ -1742,6 +2054,187 @@ window.QUESTIONS = [
     correct: 0,
     explanation:
       'Với $H(e^{j\\omega}) = \\dfrac{1}{1 - 0.5 e^{-j\\omega}}$:<br>• $\\omega_1 = 0$: $H(e^{j0}) = 2 \\Rightarrow y_1(n) = 20$.<br>• $\\omega_2 = \\frac{\\pi}{2}$: $|H| = \\frac{2}{\\sqrt{5}},\\; \\theta = -\\arctan(0.5) \\Rightarrow y_2(n) = 2\\sqrt{5}\\sin\\left(\\frac{\\pi}{2}n - \\arctan(0.5)\\right)$.<br>• $\\omega_3 = \\pi$: $H(e^{j\\pi}) = \\frac{2}{3} \\Rightarrow y_3(n) = \\frac{40}{3}\\cos(\\pi n)$.',
+  },
+  {
+    id: 'C2-27',
+    source: 'Slide BT XLTHS (Tr. 2)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Đáp ứng tần số từ PTSP & tính chất lọc',
+    question:
+      'Cho hệ thống TTBB mô tả bởi phương trình sai phân $y(n) - 0.5\\,y(n-1) = x(n) + 2x(n-1) + x(n-2)$. Đáp ứng tần số $H(e^{j\\omega})$ và tính chất lọc của hệ thống là:',
+    options: [
+      '$H(e^{j\\omega}) = \\dfrac{1 + 2e^{-j\\omega} + e^{-j2\\omega}}{1 - 0.5e^{-j\\omega}}$; hệ thống là bộ lọc thông thấp',
+      '$H(e^{j\\omega}) = \\dfrac{1 + 2e^{-j\\omega} + e^{-j2\\omega}}{1 + 0.5e^{-j\\omega}}$; hệ thống là bộ lọc thông cao',
+      '$H(e^{j\\omega}) = \\dfrac{1 - 0.5e^{-j\\omega}}{1 + 2e^{-j\\omega} + e^{-j2\\omega}}$; hệ thống là bộ lọc thông dải',
+      '$H(e^{j\\omega}) = \\dfrac{1 + 2e^{-j\\omega} + e^{-j2\\omega}}{1 - 0.5e^{-j\\omega}}$; hệ thống là bộ lọc thông cao',
+    ],
+    correct: 0,
+    explanation:
+      'Biến đổi Fourier hai vế phương trình sai phân (với $x(n-k) \\leftrightarrow e^{-j\\omega k}X(e^{j\\omega})$): $$H(e^{j\\omega}) = \\frac{Y(e^{j\\omega})}{X(e^{j\\omega})} = \\frac{1 + 2e^{-j\\omega} + e^{-j2\\omega}}{1 - 0.5e^{-j\\omega}}$$ Khảo sát đáp ứng biên độ $|H(e^{j\\omega})|$:<br>• Tại tần số thấp $\\omega = 0$: $H(e^{j0}) = \\frac{1+2+1}{1-0.5} = 8$ (khuếch đại mạnh).<br>• Tại tần số cao $\\omega = \\pi$: $H(e^{j\\pi}) = \\frac{1-2+1}{1+0.5} = 0$ (triệt tiêu hoàn toàn).<br>Do đó hệ thống là **bộ lọc thông thấp**. *(Kiểm tra bằng Octave: <code>b=[1 2 1]; a=[1 -0.5]; freqz(b, a);</code>)*',
+  },
+  {
+    id: 'C2-28',
+    source: 'Slide BT XLTHS (Tr. 3)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 PTSP, sơ đồ chuẩn & đáp ứng tần số',
+    question:
+      'Cho hệ thống TTBB có đáp ứng tần số $H(e^{j\\omega}) = \\dfrac{1 - 0.5e^{-j\\omega} + e^{-j3\\omega}}{1 + 0.5e^{-j\\omega} + 0.75e^{-j2\\omega}}$. Phương trình sai phân, số phần tử trễ dạng chuẩn I/II và tính chất lọc của hệ là:',
+    options: [
+      '$y(n)+0.5y(n-1)+0.75y(n-2) = x(n)-0.5x(n-1)+x(n-3)$; cần $5$ trễ (dạng I) / $3$ trễ (dạng II); bộ lọc thông dải quanh $\\omega \\approx \\frac{2\\pi}{3}$',
+      '$y(n)-0.5y(n-1)+y(n-3) = x(n)+0.5x(n-1)+0.75x(n-2)$; cần $5$ trễ (dạng I) / $3$ trễ (dạng II); bộ lọc thông thấp',
+      '$y(n)+0.5y(n-1)+0.75y(n-2) = x(n)-0.5x(n-1)+x(n-3)$; cần $3$ trễ (dạng I) / $2$ trễ (dạng II); bộ lọc thông cao',
+      '$y(n)+0.5y(n-1)+0.75y(n-2) = x(n)+0.5x(n-1)+x(n-3)$; cần $5$ trễ (dạng I) / $3$ trễ (dạng II); bộ lọc chắn dải',
+    ],
+    correct: 0,
+    explanation:
+      '• **Phương trình sai phân:** Nhân chéo $Y(e^{j\\omega})(1 + 0.5e^{-j\\omega} + 0.75e^{-j2\\omega}) = X(e^{j\\omega})(1 - 0.5e^{-j\\omega} + e^{-j3\\omega})$ rồi biến đổi Fourier ngược: $$y(n) + 0.5y(n-1) + 0.75y(n-2) = x(n) - 0.5x(n-1) + x(n-3)$$• **Sơ đồ chuẩn:** Bậc tiến $M = 3$, bậc hồi tiếp $N = 2 \\Rightarrow$ **Dạng chuẩn I** dùng $3 + 2 = 5$ phần tử trễ; **Dạng chuẩn II** dùng $\\max(3, 2) = 3$ phần tử trễ.<br>• **Tính chất lọc:** $|H(e^{j0})| = \\frac{1.5}{2.25} \\approx 0.67$; $|H(e^{j\\pi})| = \\frac{0.5}{1.25} = 0.40$; còn quanh điểm cực liên hợp có góc pha $\\approx \\pm \\frac{2\\pi}{3}$ ($|H(e^{j2\\pi/3})| = 2\\sqrt{7} \\approx 5.29$) tạo đỉnh cộng hưởng rõ rệt $\\Rightarrow$ **tính chất lọc thông dải**.',
+  },
+  {
+    id: 'C2-29',
+    source: 'Slide BT XLTHS (Tr. 4)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Dùng biến đổi Fourier tìm đáp ứng hệ thống',
+    question:
+      'Dùng phép biến đổi Fourier (DTFT) tìm đáp ứng $y(n)$ của hệ thống có $h(n) = 5\\left(-\\dfrac{1}{2}\\right)^n u(n)$ khi tín hiệu vào là $x(n) = \\left(\\dfrac{1}{3}\\right)^n u(n)$:',
+    options: [
+      '$y(n) = \\left[3\\left(-\\dfrac{1}{2}\\right)^n + 2\\left(\\dfrac{1}{3}\\right)^n\\right] u(n)$',
+      '$y(n) = \\left[2\\left(-\\dfrac{1}{2}\\right)^n + 3\\left(\\dfrac{1}{3}\\right)^n\\right] u(n)$',
+      '$y(n) = \\left[3\\left(-\\dfrac{1}{2}\\right)^n - 2\\left(\\dfrac{1}{3}\\right)^n\\right] u(n)$',
+      '$y(n) = 5\\left(-\\dfrac{1}{6}\\right)^n u(n)$',
+    ],
+    correct: 0,
+    explanation:
+      'Chuyển sang miền tần số:<br>• $H(e^{j\\omega}) = \\dfrac{5}{1 + \\frac{1}{2}e^{-j\\omega}}$ và $X(e^{j\\omega}) = \\dfrac{1}{1 - \\frac{1}{3}e^{-j\\omega}}$.<br>• Suy ra đáp ứng trên miền tần số: $$Y(e^{j\\omega}) = H(e^{j\\omega})X(e^{j\\omega}) = \\frac{5}{\\left(1 + \\frac{1}{2}e^{-j\\omega}\\right)\\left(1 - \\frac{1}{3}e^{-j\\omega}\\right)}$$ Tách phân thức đơn giản: $$Y(e^{j\\omega}) = \\frac{3}{1 + \\frac{1}{2}e^{-j\\omega}} + \\frac{2}{1 - \\frac{1}{3}e^{-j\\omega}}$$ Biến đổi Fourier ngược từng số hạng: $$y(n) = \\left[3\\left(-\\frac{1}{2}\\right)^n + 2\\left(\\frac{1}{3}\\right)^n\\right] u(n)$$',
+  },
+  {
+    id: 'C2-30',
+    source: 'Slide BT XLTHS (Tr. 5)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Đáp ứng xác lập với tín hiệu điều hòa',
+    question:
+      'Tìm đáp ứng $y(n)$ của hệ thống TTBB có $H(e^{j\\omega}) = \\dfrac{1 - e^{-j2\\omega}}{1 + \\frac{1}{2}e^{-j4\\omega}}$ ($\\omega \\in (-\\pi, \\pi]$) với tín hiệu vào $x(n) = \\sin\\left(\\dfrac{\\pi}{4}n\\right)$:',
+    options: [
+      '$y(n) = 2\\sqrt{2}\\sin\\left(\\dfrac{\\pi}{4}n + \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = 2\\sqrt{2}\\sin\\left(\\dfrac{\\pi}{4}n - \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = \\sqrt{2}\\sin\\left(\\dfrac{\\pi}{4}n + \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = \\dfrac{2\\sqrt{2}}{3}\\sin\\left(\\dfrac{\\pi}{4}n - \\dfrac{\\pi}{4}\\right)$',
+    ],
+    correct: 0,
+    explanation:
+      'Tại tần số góc $\\omega_0 = \\dfrac{\\pi}{4}$:<br>• $e^{-j2\\omega_0} = e^{-j\\pi/2} = -j$.<br>• $e^{-j4\\omega_0} = e^{-j\\pi} = -1$.<br>Thay vào biểu thức $H(e^{j\\omega})$: $$H(e^{j\\pi/4}) = \\frac{1 - (-j)}{1 + \\frac{1}{2}(-1)} = \\frac{1 + j}{1/2} = 2(1 + j) = 2\\sqrt{2}\\,e^{j\\pi/4}$$ Suy ra $|H(e^{j\\pi/4})| = 2\\sqrt{2}$ và góc pha $\\theta = +\\dfrac{\\pi}{4}$, do đó: $$y(n) = 2\\sqrt{2}\\sin\\left(\\frac{\\pi}{4}n + \\frac{\\pi}{4}\\right)$$',
+  },
+  {
+    id: 'C2-31',
+    source: 'Slide BT XLTHS (Tr. 6)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Biến đổi Fourier của cửa sổ chữ nhật & Hann',
+    question:
+      'Cho $r[n] = 1$ với $0 \\le n \\le M$ (bằng $0$ ngoài đoạn này) và $w[n] = \\dfrac{1}{2}\\left[1 - \\cos\\left(\\dfrac{2\\pi n}{M}\\right)\\right]$ với $0 \\le n \\le M$ (bằng $0$ ngoài đoạn này). Biểu diễn biên độ-pha của $R(e^{j\\omega})$ và biểu diễn $W(e^{j\\omega})$ theo $R(e^{j\\omega})$ là:',
+    options: [
+      '$R(e^{j\\omega}) = e^{-j\\omega M/2}\\dfrac{\\sin\\big(\\omega(M+1)/2\\big)}{\\sin(\\omega/2)}$; $W(e^{j\\omega}) = \\dfrac{1}{2}R(e^{j\\omega}) - \\dfrac{1}{4}R\\!\\left(e^{j(\\omega - 2\\pi/M)}\\right) - \\dfrac{1}{4}R\\!\\left(e^{j(\\omega + 2\\pi/M)}\\right)$',
+      '$R(e^{j\\omega}) = e^{-j\\omega (M+1)/2}\\dfrac{\\sin(\\omega M/2)}{\\sin(\\omega/2)}$; $W(e^{j\\omega}) = \\dfrac{1}{2}R(e^{j\\omega}) + \\dfrac{1}{4}R\\!\\left(e^{j(\\omega - 2\\pi/M)}\\right) + \\dfrac{1}{4}R\\!\\left(e^{j(\\omega + 2\\pi/M)}\\right)$',
+      '$R(e^{j\\omega}) = e^{-j\\omega M/2}\\dfrac{\\sin\\big(\\omega(M+1)/2\\big)}{\\sin(\\omega/2)}$; $W(e^{j\\omega}) = \\dfrac{1}{2}R(e^{j\\omega}) - \\dfrac{1}{2}R\\!\\left(e^{j(\\omega - 2\\pi/M)}\\right) - \\dfrac{1}{2}R\\!\\left(e^{j(\\omega + 2\\pi/M)}\\right)$',
+      '$R(e^{j\\omega}) = \\dfrac{\\sin\\big(\\omega(M+1)/2\\big)}{\\sin(\\omega/2)}$; $W(e^{j\\omega}) = \\dfrac{1}{2}R(e^{j\\omega}) - \\dfrac{1}{4}R\\!\\left(e^{j(\\omega - \\pi/M)}\\right) - \\dfrac{1}{4}R\\!\\left(e^{j(\\omega + \\pi/M)}\\right)$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Tính $R(e^{j\\omega})$ dạng biên độ – pha:** $$R(e^{j\\omega}) = \\sum_{n=0}^{M} e^{-j\\omega n} = \\frac{1 - e^{-j\\omega(M+1)}}{1 - e^{-j\\omega}} = \\frac{e^{-j\\omega(M+1)/2}}{e^{-j\\omega/2}}\\cdot\\frac{e^{j\\omega(M+1)/2} - e^{-j\\omega(M+1)/2}}{e^{j\\omega/2} - e^{-j\\omega/2}} = e^{-j\\omega M/2}\\frac{\\sin\\big(\\omega(M+1)/2\\big)}{\\sin(\\omega/2)}$$• **Biểu diễn $W(e^{j\\omega})$ theo $R(e^{j\\omega})$:** Dùng công thức Euler $\\cos\\left(\\frac{2\\pi n}{M}\\right) = \\frac{1}{2}\\left(e^{j\\frac{2\\pi}{M}n} + e^{-j\\frac{2\\pi}{M}n}\\right)$, ta viết được $w[n] = \\frac{1}{2}r[n] - \\frac{1}{4}e^{j\\frac{2\\pi}{M}n}r[n] - \\frac{1}{4}e^{-j\\frac{2\\pi}{M}n}r[n]$. Áp dụng tính chất dịch tần số ($e^{j\\omega_0 n}r[n] \\leftrightarrow R(e^{j(\\omega-\\omega_0)})$): $$W(e^{j\\omega}) = \\frac{1}{2}R(e^{j\\omega}) - \\frac{1}{4}R\\!\\left(e^{j(\\omega - 2\\pi/M)}\\right) - \\frac{1}{4}R\\!\\left(e^{j(\\omega + 2\\pi/M)}\\right)$$',
+  },
+  {
+    id: 'C2-32',
+    source: 'Slide BT XLTHS (Tr. 7)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Đọc đáp ứng pha từ đồ thị',
+    question:
+      'Cho hệ TTBB có $|H(e^{j\\omega})| = 1$ và đồ thị pha $\\arg[H(e^{j\\omega})]$ như hình vẽ. Tìm đáp ứng $y[n]$ khi tín hiệu vào là $x[n] = \\cos\\left(\\dfrac{3\\pi}{2}n + \\dfrac{\\pi}{4}\\right)$:',
+    diagram: 'phasePlotSlide2P7',
+    options: [
+      '$y[n] = \\cos\\left(\\dfrac{\\pi}{2}n - \\dfrac{11\\pi}{12}\\right)$ (tương đương $\\cos\\left(\\dfrac{3\\pi}{2}n + \\dfrac{11\\pi}{12}\\right)$)',
+      '$y[n] = \\cos\\left(\\dfrac{\\pi}{2}n + \\dfrac{5\\pi}{12}\\right)$',
+      '$y[n] = \\cos\\left(\\dfrac{3\\pi}{2}n - \\dfrac{11\\pi}{12}\\right)$',
+      '$y[n] = \\cos\\left(\\dfrac{\\pi}{2}n - \\dfrac{5\\pi}{12}\\right)$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Bước 1 — Đưa tần số của $x[n]$ về dải chính $(-\\pi, \\pi]$:** Vì $2\\pi n$ là bội nguyên của $2\\pi$ và $\\cos(-\\alpha) = \\cos(\\alpha)$: $$x[n] = \\cos\\left(\\left(2\\pi - \\frac{\\pi}{2}\\right)n + \\frac{\\pi}{4}\\right) = \\cos\\left(-\\frac{\\pi}{2}n + \\frac{\\pi}{4}\\right) = \\cos\\left(\\frac{\\pi}{2}n - \\frac{\\pi}{4}\\right)$$ Vậy tần số góc chính của tín hiệu là $\\omega_0 = \\dfrac{\\pi}{2} \\in (0, \\pi]$.<br>• **Bước 2 — Đọc giá trị pha từ đồ thị tại $\\omega_0 = \\frac{\\pi}{2}$:** Trên đoạn $(0, \\pi]$, đường pha đi qua $(0, -\\frac{\\pi}{2})$ với độ dốc $-\\frac{1}{3}$: $$\\arg\\left[H(e^{j\\pi/2})\\right] = -\\frac{\\pi}{2} - \\frac{1}{3}\\cdot\\frac{\\pi}{2} = -\\frac{2\\pi}{3}$$• **Bước 3 — Tính đáp ứng $y[n]$:** $$y[n] = 1\\cdot\\cos\\left(\\frac{\\pi}{2}n - \\frac{\\pi}{4} - \\frac{2\\pi}{3}\\right) = \\cos\\left(\\frac{\\pi}{2}n - \\frac{11\\pi}{12}\\right) = \\cos\\left(\\frac{3\\pi}{2}n + \\frac{11\\pi}{12}\\right)$$',
+  },
+  {
+    id: 'C2-33',
+    source: 'Slide BT XLTHS (Tr. 8)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Đáp ứng xác lập với tín hiệu cosin',
+    question:
+      'Cho hệ TTBB có đáp ứng tần số $H(e^{j\\omega}) = e^{-j\\left(\\omega - \\frac{\\pi}{4}\\right)}\\left(\\dfrac{1 + e^{-j2\\omega} + 4e^{-j4\\omega}}{1 + \\frac{1}{2}e^{-j2\\omega}}\\right)$ ($-\\pi < \\omega \\le \\pi$). Tìm đáp ứng $y[n]$ khi tín hiệu vào $x[n] = \\cos\\left(\\dfrac{\\pi n}{2}\\right)$:',
+    options: [
+      '$y[n] = 8\\cos\\left(\\dfrac{\\pi n}{2} - \\dfrac{\\pi}{4}\\right)$',
+      '$y[n] = 8\\cos\\left(\\dfrac{\\pi n}{2} + \\dfrac{\\pi}{4}\\right)$',
+      '$y[n] = 4\\cos\\left(\\dfrac{\\pi n}{2} - \\dfrac{\\pi}{4}\\right)$',
+      '$y[n] = \\dfrac{8}{3}\\cos\\left(\\dfrac{\\pi n}{2} - \\dfrac{\\pi}{4}\\right)$',
+    ],
+    correct: 0,
+    explanation:
+      'Tính giá trị $H(e^{j\\omega})$ tại tần số $\\omega_0 = \\dfrac{\\pi}{2}$:<br>• $e^{-j(\\pi/2 - \\pi/4)} = e^{-j\\pi/4}$.<br>• $e^{-j2(\\pi/2)} = e^{-j\\pi} = -1$ và $e^{-j4(\\pi/2)} = e^{-j2\\pi} = 1$.<br>Thay vào biểu thức: $$H(e^{j\\pi/2}) = e^{-j\\pi/4}\\cdot\\frac{1 + (-1) + 4(1)}{1 + \\frac{1}{2}(-1)} = e^{-j\\pi/4}\\cdot\\frac{4}{1/2} = 8\\,e^{-j\\pi/4}$$ Suy ra $|H(e^{j\\pi/2})| = 8,\\; \\theta = -\\dfrac{\\pi}{4}$, nên: $$y[n] = 8\\cos\\left(\\frac{\\pi n}{2} - \\frac{\\pi}{4}\\right)$$',
+  },
+  {
+    id: 'C2-34',
+    source: 'Slide BT XLTHS (Tr. 9)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Biến đổi Fourier ngược & tính chất tích phân',
+    question:
+      'Cho $X(e^{j\\omega}) = \\dfrac{1 - a^2}{(1 - ae^{-j\\omega})(1 - ae^{j\\omega})}$ với $|a| < 1$. Biến đổi Fourier ngược $x(n)$ và giá trị của $I(n) = \\dfrac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega n}\\cos(\\omega)\\,d\\omega$ lần lượt là:',
+    options: [
+      '$x(n) = a^{|n|}$ và $I(n) = \\dfrac{1}{2}\\left(a^{|n+1|} + a^{|n-1|}\\right)$',
+      '$x(n) = a^n u(n)$ và $I(n) = \\dfrac{1}{2}\\left(a^{n+1}u(n+1) + a^{n-1}u(n-1)\\right)$',
+      '$x(n) = (1-a^2)a^{|n|}$ và $I(n) = \\dfrac{1-a^2}{2}\\left(a^{|n+1|} + a^{|n-1|}\\right)$',
+      '$x(n) = a^{|n|}$ và $I(n) = a^{|n|}$',
+    ],
+    correct: 0,
+    explanation:
+      '• **Tìm $x(n)$:** Tách phân thức thành tổng hai thành phần nhân quả và phản nhân quả: $$X(e^{j\\omega}) = \\frac{1}{1 - ae^{-j\\omega}} + \\frac{ae^{j\\omega}}{1 - ae^{j\\omega}} = \\sum_{n=0}^{\\infty} a^n e^{-j\\omega n} + \\sum_{m=1}^{\\infty} a^m e^{j\\omega m}$$ Đặt $n = -m$ ở tổng thứ hai, ta thu được với mọi $n \\in \\mathbb{Z}$: $$x(n) = a^{|n|}$$• **Tính tích phân $I(n)$:** Khai triển $\\cos(\\omega) = \\dfrac{e^{j\\omega} + e^{-j\\omega}}{2}$: $$\\begin{aligned} I(n) &= \\frac{1}{2}\\left[\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega(n+1)}\\,d\\omega + \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega(n-1)}\\,d\\omega\\right] \\\\ &= \\frac{1}{2}\\big[x(n+1) + x(n-1)\\big] = \\frac{1}{2}\\left(a^{|n+1|} + a^{|n-1|}\\right) \\end{aligned}$$',
+  },
+  {
+    id: 'C2-35',
+    source: 'Slide BT XLTHS (Tr. 10)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Hệ ghép nối tiếp lọc thông thấp & sai phân',
+    question:
+      'Cho hệ TTBB ghép nối tiếp gồm hệ #1 là lọc thông thấp lý tưởng $H_1(e^{j\\omega}) = 1$ khi $|\\omega| < 0.5\\pi$ (bằng $0$ khi $0.5\\pi \\le |\\omega| \\le \\pi$) và hệ #2 có quan hệ $y[n] = w[n] - w[n-1]$. Tìm đáp ứng $y[n]$ với tín hiệu vào $x[n] = \\cos(0.6\\pi n) + 3\\delta[n-5] + 2$:',
+    options: [
+      '$y[n] = 3\\,\\dfrac{\\sin\\big(0.5\\pi(n-5)\\big)}{\\pi(n-5)} - 3\\,\\dfrac{\\sin\\big(0.5\\pi(n-6)\\big)}{\\pi(n-6)}$',
+      '$y[n] = \\cos(0.6\\pi n) + 3\\,\\dfrac{\\sin\\big(0.5\\pi(n-5)\\big)}{\\pi(n-5)}$',
+      '$y[n] = 3\\,\\dfrac{\\sin\\big(0.5\\pi(n-5)\\big)}{\\pi(n-5)} - 3\\,\\dfrac{\\sin\\big(0.5\\pi(n-6)\\big)}{\\pi(n-6)} + 2$',
+      '$y[n] = 3\\delta[n-5] - 3\\delta[n-6]$',
+    ],
+    correct: 0,
+    explanation:
+      'Áp dụng tính tuyến tính cho $3$ thành phần của $x[n]$:<br>1) Thành phần $\\cos(0.6\\pi n)$ có tần số $0.6\\pi > 0.5\\pi$ nên nằm trong dải chắn của $H_1$ $\\Rightarrow$ bị **triệt tiêu** hoàn toàn ($w_1[n] = 0$).<br>2) Thành phần hằng số $2$ (tần số $\\omega = 0$) đi qua $H_1$ giữ nguyên giá trị $w_3[n] = 2$, nhưng qua $H_2$ cho $y_3[n] = 2 - 2 = 0$ (vì $H_2(e^{j0}) = 1 - e^{-j0} = 0$).<br>3) Thành phần $3\\delta[n-5]$ đi qua $H_1$ có $h_1[n] = \\dfrac{\\sin(0.5\\pi n)}{\\pi n}$ cho $w_2[n] = 3\\,\\dfrac{\\sin(0.5\\pi(n-5))}{\\pi(n-5)}$, rồi đi qua $H_2$ cho: $$y[n] = w_2[n] - w_2[n-1] = 3\\,\\frac{\\sin\\big(0.5\\pi(n-5)\\big)}{\\pi(n-5)} - 3\\,\\frac{\\sin\\big(0.5\\pi(n-6)\\big)}{\\pi(n-6)}$$ *(Quy ước $\\frac{\\sin(0)}{0}$ tại $n=5$ hoặc $n=6$ là giá trị giới hạn $\\frac{0.5\\pi}{\\pi} = 0.5$.)*',
+  },
+  {
+    id: 'C2-36',
+    source: 'Slide BT XLTHS (Tr. 11–12)',
+    chapter: 2,
+    section: '2.1',
+    topic: '2.1 Biến đổi tần số & điều chế đáp ứng xung',
+    question:
+      'Cho bộ lọc thông thấp lý tưởng $H_{lp}(e^{j\\omega}) = 1$ khi $|\\omega| < 0.2\\pi$ (bằng $0$ với $0.2\\pi \\le |\\omega| \\le \\pi$) và đáp ứng xung tương ứng $h_{lp}[n]$. Xác định tính chất lọc của hai hệ $h_1[n] = (-1)^n h_{lp}[n] = e^{j\\pi n} h_{lp}[n]$ và $h_2[n] = 2\\,h_{lp}[n]\\cos(0.5\\pi n)$:',
+    options: [
+      '$h_1[n]$ là bộ lọc thông cao ($0.8\\pi < |\\omega| \\le \\pi$); $h_2[n]$ là bộ lọc thông dải ($0.3\\pi < |\\omega| < 0.7\\pi$)',
+      '$h_1[n]$ là bộ lọc chắn dải; $h_2[n]$ là bộ lọc thông cao ($0.5\\pi < |\\omega| \\le \\pi$)',
+      '$h_1[n]$ là bộ lọc thông dải ($0.3\\pi < |\\omega| < 0.7\\pi$); $h_2[n]$ là bộ lọc thông cao ($0.8\\pi < |\\omega| \\le \\pi$)',
+      '$h_1[n]$ và $h_2[n]$ đều vẫn là bộ lọc thông thấp có tần số cắt $0.2\\pi$',
+    ],
+    correct: 0,
+    explanation:
+      'Áp dụng tính chất dịch tần số $e^{j\\omega_0 n} h_{lp}[n] \\leftrightarrow H_{lp}\\!\\left(e^{j(\\omega - \\omega_0)}\\right)$:<br>• **Với $h_1[n] = e^{j\\pi n} h_{lp}[n]$:** $H_1(e^{j\\omega}) = H_{lp}(e^{j(\\omega - \\pi)})$, tức dịch phổ của $H_{lp}$ sang hai biên $\\pm \\pi$. Trong chu kỳ $(-\\pi, \\pi]$, dải thông là $0.8\\pi < |\\omega| \\le \\pi \\Rightarrow$ **Bộ lọc thông cao** với tần số cắt $\\omega_c = 0.8\\pi$.<br>• **Với $h_2[n] = 2\\,h_{lp}[n]\\cos(0.5\\pi n) = h_{lp}[n]\\left(e^{j0.5\\pi n} + e^{-j0.5\\pi n}\\right)$:** $$H_2(e^{j\\omega}) = H_{lp}(e^{j(\\omega - 0.5\\pi)}) + H_{lp}(e^{j(\\omega + 0.5\\pi)})$$ Hai vùng dải thông rộng $\\pm 0.2\\pi$ được dịch đến tâm $\\pm 0.5\\pi$, tức $0.3\\pi < |\\omega| < 0.7\\pi$ (biên độ bằng $1$) $\\Rightarrow$ **Bộ lọc thông dải**.<br>*(Ghi chú thực hành Octave trang 12: Với $N = 1000$ mẫu, chỉ số $k = 1..500$ của <code>abs(fft(h, 1000))</code> biểu diễn nửa phổ dương $[0, \\pi]$ để quan sát trực quan dải thông $0.2\\pi$, $0.8\\pi.. \\pi$ và $0.3\\pi..0.7\\pi$.)*',
   },
 
   // =========================================================================

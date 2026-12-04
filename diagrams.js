@@ -475,6 +475,326 @@ window.DIAGRAMS = (function () {
     `;
   }
 
+  function stemSlide1P1() {
+    const samples = { '-3': 2, '-2': 2, '-1': 2, 0: 0, 1: 1, 2: 2, 3: 3, 4: 4 };
+    return `
+      <div class="diagram-wrap">
+        ${renderStemPlot('Tín hiệu x(n) (Slide BT Chương 1 — Bài 1 & 2)', 'x(n)', samples, -5, 6, 4)}
+      </div>
+    `;
+  }
+
+  function stemSlide1P14() {
+    const W = 520;
+    const H = 230;
+    const padL = 56;
+    const padR = 22;
+    const padT = 28;
+    const padB = 38;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xMin = -7;
+    const xMax = 7;
+    const yMin = -1.25;
+    const yMax = 1.25;
+
+    const toX = (n) => padL + ((n - xMin) / (xMax - xMin)) * plotW;
+    const toY = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+    let grid = '';
+    for (let n = xMin; n <= xMax; n++) {
+      const x = toX(n);
+      grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" class="svg-grid"/>`;
+      grid += `<text x="${x.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" class="svg-tick">${n}</text>`;
+    }
+    for (const v of [-1, -0.5, 0, 0.5, 1]) {
+      const y = toY(v);
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" class="${v === 0 ? 'svg-axis' : 'svg-grid'}"/>`;
+      grid += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="svg-tick">${v}</text>`;
+    }
+
+    const samples = {
+      '-4': -1,
+      '-3': -0.5,
+      '-2': 0.5,
+      '-1': 1,
+      0: 1,
+      1: 1,
+      2: 1,
+      3: 0.5,
+    };
+
+    let stems = '';
+    const y0 = toY(0);
+    for (let n = xMin; n <= xMax; n++) {
+      const val = samples[n] ?? 0;
+      const x = toX(n);
+      const y1 = toY(val);
+      if (val !== 0) {
+        stems += `<line x1="${x.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y1.toFixed(1)}" class="svg-stem"/>`;
+        stems += `<circle cx="${x.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.2" class="svg-dot"/>`;
+        const lblY = val > 0 ? y1 - 9 : y1 + 16;
+        stems += `<text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" class="svg-val">${val}</text>`;
+      } else {
+        stems += `<circle cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="3.2" class="svg-dot"/>`;
+      }
+    }
+
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Tín hiệu rời rạc x(n) (Slide BT Chương 1 — Trang 14)</div>
+          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Tín hiệu rời rạc x(n) từ n=-7 đến n=7">
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" class="svg-frame"/>
+            ${grid}
+            <line x1="${toX(0).toFixed(1)}" y1="${padT}" x2="${toX(0).toFixed(1)}" y2="${padT + plotH}" class="svg-axis"/>
+            ${stems}
+            <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" class="svg-axis-label">n</text>
+            <text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" class="svg-axis-label">x(n)</text>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function blockDiagramSlide1Bt4() {
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Sơ đồ khối hệ ghép song song h₁(n), h₂(n) nối tiếp với h₃(n)</div>
+          <svg viewBox="0 0 540 165" class="diagram-svg" role="img" aria-label="Sơ đồ khối Bài tập 4">
+            <defs>
+              <marker id="arrS1B4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
+              </marker>
+            </defs>
+            <text x="30" y="72" text-anchor="middle" class="svg-block-text">x(n)</text>
+            <line x1="14" y1="84" x2="78" y2="84" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <circle cx="82" cy="84" r="3.5" class="svg-junction"/>
+            <polyline points="82,84 82,36 128,36" fill="none" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <polyline points="82,84 82,132 128,132" fill="none" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <rect x="132" y="14" width="84" height="44" rx="8" class="svg-block"/>
+            <text x="174" y="41" text-anchor="middle" class="svg-block-text">h₁(n)</text>
+            <rect x="132" y="110" width="84" height="44" rx="8" class="svg-block"/>
+            <text x="174" y="137" text-anchor="middle" class="svg-block-text">h₂(n)</text>
+            <polyline points="216,36 276,36 276,64" fill="none" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <polyline points="216,132 276,132 276,104" fill="none" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <circle cx="276" cy="84" r="16" class="svg-sum"/>
+            <text x="276" y="90" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="292" y1="84" x2="348" y2="84" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <rect x="352" y="62" width="84" height="44" rx="8" class="svg-block"/>
+            <text x="394" y="89" text-anchor="middle" class="svg-block-text">h₃(n)</text>
+            <line x1="436" y1="84" x2="522" y2="84" class="svg-wire" marker-end="url(#arrS1B4)"/>
+            <text x="494" y="72" text-anchor="middle" class="svg-block-text">y(n)</text>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function blockDiagramSlide1Bt2() {
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Sơ đồ khối gồm 2 tầng FIR 3 khâu trễ mắc nối tiếp (D là phần tử trễ 1 mẫu)</div>
+          <svg viewBox="0 0 600 250" class="diagram-svg" role="img" aria-label="Sơ đồ khối hai tầng FIR mắc nối tiếp">
+            <defs>
+              <marker id="arrS1B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
+              </marker>
+            </defs>
+            <!-- Top line: x(n) -> sum -> w(n) -> gain 0.5 -> sum -> y(n) -->
+            <text x="34" y="28" text-anchor="middle" class="svg-block-text">x(n)</text>
+            <line x1="16" y1="40" x2="184" y2="40" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="200" cy="40" r="13" class="svg-sum"/>
+            <text x="200" y="45" text-anchor="middle" class="svg-sum-text">+</text>
+
+            <!-- Intermediate line w(n) -->
+            <line x1="213" y1="40" x2="366" y2="40" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <text x="242" y="28" text-anchor="middle" class="svg-block-text">w(n)</text>
+            <polygon points="370,30 392,40 370,50" class="svg-block"/>
+            <text x="381" y="23" text-anchor="middle" class="svg-tick">0.5</text>
+            <line x1="392" y1="40" x2="466" y2="40" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="482" cy="40" r="13" class="svg-sum"/>
+            <text x="482" y="45" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="495" y1="40" x2="578" y2="40" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <text x="552" y="28" text-anchor="middle" class="svg-block-text">y(n)</text>
+
+            <!-- Stage 1 vertical delay chain -->
+            <circle cx="76" cy="40" r="3.5" class="svg-junction"/>
+            <line x1="76" y1="40" x2="76" y2="58" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <rect x="59" y="61" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="76" y="80" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="76" y1="89" x2="76" y2="117" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="76" cy="103" r="3.5" class="svg-junction"/>
+            <line x1="76" y1="103" x2="184" y2="103" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="200" cy="103" r="13" class="svg-sum"/>
+            <text x="200" y="108" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="200" y1="90" x2="200" y2="56" class="svg-wire" marker-end="url(#arrS1B2)"/>
+
+            <rect x="59" y="120" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="76" y="139" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="76" y1="148" x2="76" y2="176" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="76" cy="164" r="3.5" class="svg-junction"/>
+            <line x1="76" y1="164" x2="184" y2="164" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="200" cy="164" r="13" class="svg-sum"/>
+            <text x="200" y="169" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="200" y1="151" x2="200" y2="119" class="svg-wire" marker-end="url(#arrS1B2)"/>
+
+            <rect x="59" y="179" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="76" y="198" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="76,207 76,228 200,228 200,180" fill="none" class="svg-wire" marker-end="url(#arrS1B2)"/>
+
+            <!-- Stage 2 vertical delay chain -->
+            <circle cx="296" cy="40" r="3.5" class="svg-junction"/>
+            <line x1="296" y1="40" x2="296" y2="58" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <rect x="279" y="61" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="296" y="80" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="296" y1="89" x2="296" y2="117" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="296" cy="103" r="3.5" class="svg-junction"/>
+            <line x1="296" y1="103" x2="366" y2="103" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <polygon points="370,93 392,103 370,113" class="svg-block"/>
+            <text x="381" y="87" text-anchor="middle" class="svg-tick">0.5</text>
+            <line x1="392" y1="103" x2="466" y2="103" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="482" cy="103" r="13" class="svg-sum"/>
+            <text x="482" y="108" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="482" y1="90" x2="482" y2="56" class="svg-wire" marker-end="url(#arrS1B2)"/>
+
+            <rect x="279" y="120" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="296" y="139" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="296" y1="148" x2="296" y2="176" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="296" cy="164" r="3.5" class="svg-junction"/>
+            <line x1="296" y1="164" x2="366" y2="164" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <polygon points="370,154 392,164 370,174" class="svg-block"/>
+            <text x="381" y="148" text-anchor="middle" class="svg-tick">0.5</text>
+            <line x1="392" y1="164" x2="466" y2="164" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <circle cx="482" cy="164" r="13" class="svg-sum"/>
+            <text x="482" y="169" text-anchor="middle" class="svg-sum-text">+</text>
+            <line x1="482" y1="151" x2="482" y2="119" class="svg-wire" marker-end="url(#arrS1B2)"/>
+
+            <rect x="279" y="179" width="34" height="28" rx="5" class="svg-block"/>
+            <text x="296" y="198" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="296,207 296,228 366,228" fill="none" class="svg-wire" marker-end="url(#arrS1B2)"/>
+            <polygon points="370,218 392,228 370,238" class="svg-block"/>
+            <text x="381" y="212" text-anchor="middle" class="svg-tick">0.5</text>
+            <polyline points="392,228 482,228 482,180" fill="none" class="svg-wire" marker-end="url(#arrS1B2)"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function blockDiagramSlide1Bt3() {
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Sơ đồ khối tầng tiến 3 trễ và tầng hồi tiếp 1 trễ (D là phần tử trễ 1 mẫu)</div>
+          <svg viewBox="0 0 540 240" class="diagram-svg" role="img" aria-label="Sơ đồ khối hệ có hồi tiếp">
+            <defs>
+              <marker id="arrS1B3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"/>
+              </marker>
+            </defs>
+            <text x="38" y="28" text-anchor="middle" class="svg-block-text">x(n)</text>
+            <line x1="18" y1="40" x2="210" y2="40" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <circle cx="228" cy="40" r="15" class="svg-sum"/>
+            <text x="228" y="45" text-anchor="middle" class="svg-sum-text">+</text>
+
+            <line x1="243" y1="40" x2="314" y2="40" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <text x="278" y="28" text-anchor="middle" class="svg-block-text">w(n)</text>
+            <circle cx="332" cy="40" r="15" class="svg-sum"/>
+            <text x="332" y="45" text-anchor="middle" class="svg-sum-text">+</text>
+
+            <line x1="347" y1="40" x2="518" y2="40" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <text x="494" y="28" text-anchor="middle" class="svg-block-text">y(n)</text>
+
+            <!-- Left 3 D blocks -->
+            <circle cx="102" cy="40" r="3.5" class="svg-junction"/>
+            <line x1="102" y1="40" x2="102" y2="62" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <rect x="84" y="65" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="102" y="86" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="102" y1="97" x2="102" y2="117" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <rect x="84" y="120" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="102" y="141" text-anchor="middle" class="svg-block-text">D</text>
+            <line x1="102" y1="152" x2="102" y2="172" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <rect x="84" y="175" width="36" height="32" rx="6" class="svg-block"/>
+            <text x="102" y="196" text-anchor="middle" class="svg-block-text">D</text>
+            <polyline points="102,207 102,224 228,224 228,58" fill="none" class="svg-wire" marker-end="url(#arrS1B3)"/>
+
+            <!-- Right 1 D feedback block -->
+            <circle cx="436" cy="40" r="3.5" class="svg-junction"/>
+            <polyline points="436,40 436,81 404,81" fill="none" class="svg-wire" marker-end="url(#arrS1B3)"/>
+            <rect x="364" y="65" width="36" height="32" rx="6" class="svg-block-accent"/>
+            <text x="382" y="86" text-anchor="middle" class="svg-block-accent-text">D</text>
+            <polyline points="364,81 332,81 332,58" fill="none" class="svg-wire" marker-end="url(#arrS1B3)"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function phasePlotSlide2P7() {
+    const W = 460;
+    const H = 240;
+    const padL = 70;
+    const padR = 40;
+    const padT = 26;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const toX = (w) => padL + ((w + Math.PI) / (2 * Math.PI)) * plotW;
+    const toY = (v) => padT + ((Math.PI - v) / (2 * Math.PI)) * plotH;
+
+    const xNegPi = toX(-Math.PI);
+    const x0 = toX(0);
+    const xPosPi = toX(Math.PI);
+    const y0 = toY(0);
+
+    const y5p6 = toY((5 * Math.PI) / 6);
+    const yp2 = toY(Math.PI / 2);
+    const yn2 = toY(-Math.PI / 2);
+    const yn5p6 = toY((-5 * Math.PI) / 6);
+
+    return `
+      <div class="diagram-wrap">
+        <div class="diagram-card">
+          <div class="diagram-caption">Đồ thị pha arg[H(e<sup>jω</sup>)] của hệ thống TTBB (Slide BT Chương 2 — Trang 7)</div>
+          <svg viewBox="0 0 ${W} ${H}" class="diagram-svg" role="img" aria-label="Đồ thị pha tuyến tính từng đoạn">
+            <!-- Axes -->
+            <line x1="${padL - 10}" y1="${y0.toFixed(1)}" x2="${padL + plotW + 18}" y2="${y0.toFixed(1)}" class="svg-axis"/>
+            <line x1="${x0.toFixed(1)}" y1="${padT - 8}" x2="${x0.toFixed(1)}" y2="${padT + plotH + 10}" class="svg-axis"/>
+            <text x="${padL + plotW + 14}" y="${(y0 + 16).toFixed(1)}" text-anchor="middle" class="svg-axis-label">ω</text>
+            <text x="${(x0 + 46).toFixed(1)}" y="${padT + 4}" text-anchor="middle" class="svg-axis-label">arg[H(e^jω)]</text>
+
+            <!-- Ticks -->
+            <line x1="${xNegPi.toFixed(1)}" y1="${(y0 - 4).toFixed(1)}" x2="${xNegPi.toFixed(1)}" y2="${(y0 + 4).toFixed(1)}" class="svg-axis"/>
+            <text x="${xNegPi.toFixed(1)}" y="${(y0 + 17).toFixed(1)}" text-anchor="middle" class="svg-tick">−π</text>
+            <line x1="${xPosPi.toFixed(1)}" y1="${(y0 - 4).toFixed(1)}" x2="${xPosPi.toFixed(1)}" y2="${(y0 + 4).toFixed(1)}" class="svg-axis"/>
+            <text x="${xPosPi.toFixed(1)}" y="${(y0 + 17).toFixed(1)}" text-anchor="middle" class="svg-tick">π</text>
+
+            <!-- Y guide lines & labels -->
+            <line x1="${xNegPi.toFixed(1)}" y1="${y5p6.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${y5p6.toFixed(1)}" stroke-dasharray="4 4" class="svg-grid"/>
+            <text x="${(x0 + 8).toFixed(1)}" y="${(y5p6 + 4).toFixed(1)}" text-anchor="start" class="svg-tick">5π/6</text>
+            <text x="${(x0 + 8).toFixed(1)}" y="${(yp2 + 4).toFixed(1)}" text-anchor="start" class="svg-tick">π/2</text>
+
+            <text x="${(x0 - 8).toFixed(1)}" y="${(yn2 + 4).toFixed(1)}" text-anchor="end" class="svg-tick">−π/2</text>
+            <line x1="${x0.toFixed(1)}" y1="${yn5p6.toFixed(1)}" x2="${xPosPi.toFixed(1)}" y2="${yn5p6.toFixed(1)}" stroke-dasharray="4 4" class="svg-grid"/>
+            <text x="${(x0 - 8).toFixed(1)}" y="${(yn5p6 + 4).toFixed(1)}" text-anchor="end" class="svg-tick">−5π/6</text>
+
+            <!-- Phase segments -->
+            <line x1="${xNegPi.toFixed(1)}" y1="${y5p6.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${yp2.toFixed(1)}" class="svg-curve"/>
+            <line x1="${x0.toFixed(1)}" y1="${yn2.toFixed(1)}" x2="${xPosPi.toFixed(1)}" y2="${yn5p6.toFixed(1)}" class="svg-curve"/>
+
+            <!-- Slope annotations -->
+            <text x="${((xNegPi + x0) / 2 - 22).toFixed(1)}" y="${((y5p6 + yp2) / 2 + 20).toFixed(1)}" text-anchor="middle" class="svg-val">Slope = −1/3</text>
+            <text x="${((x0 + xPosPi) / 2 + 22).toFixed(1)}" y="${((yn2 + yn5p6) / 2 - 12).toFixed(1)}" text-anchor="middle" class="svg-val">Slope = −1/3</text>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
   return {
     continuousSine,
     discreteSineNeutral,
@@ -487,5 +807,11 @@ window.DIAGRAMS = (function () {
     blockDiagramIirDirect1,
     blockDiagramBtkt1,
     blockDiagramBtkt2,
+    stemSlide1P1,
+    stemSlide1P14,
+    blockDiagramSlide1Bt4,
+    blockDiagramSlide1Bt2,
+    blockDiagramSlide1Bt3,
+    phasePlotSlide2P7,
   };
 })();
