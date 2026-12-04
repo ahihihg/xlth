@@ -132,14 +132,24 @@
       <h2 class="modal-title" id="examModalTitle">Tạo đề thi thử tính giờ</h2>
       <p class="modal-desc">Mô phỏng bài kiểm tra môn Xử lý tín hiệu. Đáp án và giải thích chi tiết sẽ hiển thị ngay sau khi bạn nộp bài.</p>
 
+      <div class="exam-preset-card">
+        <div>
+          <div class="preset-badge">Đề thi chuẩn • Khuyên dùng</div>
+          <div class="preset-title">Đề thi 40 câu – 45 phút (Chương 1, 2 &amp; 4)</div>
+          <div class="preset-sub">Phân bổ chuẩn: 18 câu Ch.1 · 12 câu Ch.2 · 10 câu Ch.4 • Đủ Dễ / Trung bình / Khó</div>
+        </div>
+        <button class="btn btn-primary" id="quickExam40Btn">Thi ngay</button>
+      </div>
+
       <div class="form-group">
         <label class="form-label" for="examScope">Phạm vi kiến thức (Lecture Note)</label>
         <select id="examScope" class="form-select">
-          <option value="all">Tổng hợp cả 4 chương (172 câu)</option>
-          <option value="1">Chương 1: Tín hiệu và hệ thống (85 câu)</option>
-          <option value="2">Chương 2: Phép biến đổi Fourier (36 câu)</option>
+          <option value="1,2,4" selected>Chương 1, 2 &amp; 4 — Phạm vi thi chuẩn (172 câu)</option>
+          <option value="all">Tổng hợp cả 4 chương (196 câu)</option>
+          <option value="1">Chương 1: Tín hiệu và hệ thống (93 câu)</option>
+          <option value="2">Chương 2: Phép biến đổi Fourier (44 câu)</option>
           <option value="3">Chương 3: Phép biến đổi Z (24 câu)</option>
-          <option value="4">Chương 4: Bộ lọc số (27 câu)</option>
+          <option value="4">Chương 4: Bộ lọc số (35 câu)</option>
         </select>
       </div>
 
@@ -147,9 +157,9 @@
         <label class="form-label" for="examCount">Số lượng câu hỏi</label>
         <select id="examCount" class="form-select">
           <option value="15">15 câu (Thi nhanh)</option>
-          <option value="25" selected>25 câu (Chuẩn đề thi giữa kỳ / quá trình)</option>
-          <option value="45">45 câu (Luyện tổng hợp)</option>
-          <option value="60">60 câu (Chuẩn đề thi cuối kỳ)</option>
+          <option value="25">25 câu (Đề kiểm tra giữa kỳ / quá trình)</option>
+          <option value="40" selected>40 câu (Chuẩn đề thi 45 phút)</option>
+          <option value="60">60 câu (Đề tổng hợp lớn)</option>
           <option value="999">Toàn bộ câu hỏi trong phạm vi</option>
         </select>
       </div>
@@ -158,9 +168,18 @@
         <label class="form-label" for="examTime">Thời gian làm bài</label>
         <select id="examTime" class="form-select">
           <option value="15">15 phút</option>
-          <option value="30" selected>30 phút</option>
-          <option value="45">45 phút</option>
+          <option value="30">30 phút</option>
+          <option value="45" selected>45 phút</option>
           <option value="60">60 phút</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="examDifficulty">Phân bổ độ khó</label>
+        <select id="examDifficulty" class="form-select">
+          <option value="balanced" selected>Cân bằng Dễ – Trung bình – Khó (35% / 40% / 25%)</option>
+          <option value="random">Ngẫu nhiên hoàn toàn</option>
+          <option value="hard">Tăng cường câu Khó (Ưu tiên câu tính toán &amp; nâng cao)</option>
         </select>
       </div>
 

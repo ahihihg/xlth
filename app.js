@@ -10,6 +10,7 @@
     activeChapter: 1, // 0 = all (4 chapters), 1..4 = Ch 1..4
     activeSection: 'all', // 'all' | '1.1'..'4.4'
     filterStatus: 'all', // all | unanswered | wrong | bookmarked
+    filterDifficulty: 'all', // all | easy | medium | hard
     searchQuery: '',
     viewMode: 'list', // list | focus
     focusIndex: 0,
@@ -96,6 +97,36 @@
     return chapters.find((c) => c.id === id);
   }
 
+  const DIFF_META = {
+    easy: { label: 'Dễ', cls: 'diff-easy', color: 'var(--success)' },
+    medium: { label: 'Trung bình', cls: 'diff-medium', color: 'var(--warning)' },
+    hard: { label: 'Khó', cls: 'diff-hard', color: 'var(--danger)' },
+  };
+
+  function getQuestionDifficulty(q) {
+    if (q.difficulty === 'easy' || q.difficulty === 'medium' || q.difficulty === 'hard') {
+      return q.difficulty;
+    }
+    const exp = q.explanation || '';
+    const topicAndQ = `${q.topic || ''} ${q.question || ''}`;
+    if (
+      (q.diagram && q.diagram !== 'continuousSine') ||
+      /BT Kiểm tra quá trình|Slide BT/i.test(q.source || '') ||
+      (exp.includes('$$') && exp.length > 300) ||
+      /tổng chập|sơ đồ|lọc nhiễu|phương pháp cửa sổ|bất biến xung|ngược|tích phân/i.test(q.topic || '')
+    ) {
+      return 'hard';
+    }
+    if (
+      (q.options && q.options.length === 2) ||
+      (!exp.includes('$$') &&
+        /định nghĩa|khái niệm|đặc điểm|phân loại|lý tưởng|tính chất|công thức|ký hiệu|điểm cực|phần tử/i.test(topicAndQ))
+    ) {
+      return 'easy';
+    }
+    return 'medium';
+  }
+
   function getFilteredQuestions() {
     let list = allQuestions.slice();
 
@@ -117,6 +148,10 @@
       list = list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct);
     } else if (state.filterStatus === 'bookmarked') {
       list = list.filter((q) => !!state.bookmarks[q.id]);
+    }
+
+    if (state.filterDifficulty !== 'all') {
+      list = list.filter((q) => getQuestionDifficulty(q) === state.filterDifficulty);
     }
 
     const qStr = state.searchQuery.trim().toLowerCase();
@@ -308,6 +343,8 @@
         </div>
       `;
 
+    const dm = DIFF_META[getQuestionDifficulty(q)];
+
     return `
       <article class="${cardClass}" id="card-${q.id}">
         <div class="q-meta">
@@ -315,6 +352,7 @@
             <span class="q-num-badge" style="background:${ch ? ch.color : 'var(--primary)'}">
               Câu ${indexInList + 1}
             </span>
+            <span class="diff-tag ${dm.cls}">${dm.label}</span>
             <span class="q-topic-tag">${ch ? ch.shortTitle : ''} • ${q.topic}</span>
             <span class="q-source-tag">${q.source}</span>
           </div>
@@ -378,6 +416,8 @@
     const chCorrect = chapterPool.filter((q) => state.answers[q.id] === q.correct).length;
     const chWrong = chDone - chCorrect;
     const chBookmarked = chapterPool.filter((q) => state.bookmarks[q.id]).length;
+    const diffCounts = { easy: 0, medium: 0, hard: 0 };
+    for (const q of chapterPool) diffCounts[getQuestionDifficulty(q)]++;
 
     const badgeColor = ch ? ch.color : '#2563eb';
     const heroHtml = `
@@ -435,6 +475,12 @@
           <button class="pill ${state.filterStatus === 'bookmarked' ? 'active' : ''}" data-filter="bookmarked">
             Đã đánh dấu ★ (${chBookmarked})
           </button>
+          <select id="difficultyFilterSelect" class="diff-select" aria-label="Lọc theo mức độ">
+            <option value="all" ${state.filterDifficulty === 'all' ? 'selected' : ''}>Mức độ: Tất cả</option>
+            <option value="easy" ${state.filterDifficulty === 'easy' ? 'selected' : ''}>Dễ (${diffCounts.easy})</option>
+            <option value="medium" ${state.filterDifficulty === 'medium' ? 'selected' : ''}>Trung bình (${diffCounts.medium})</option>
+            <option value="hard" ${state.filterDifficulty === 'hard' ? 'selected' : ''}>Khó (${diffCounts.hard})</option>
+          </select>
         </div>
         <div style="font-size:12.5px; color:var(--text-muted); font-weight:600">
           Hiển thị ${filtered.length} câu • Đúng ${chCorrect}/${chDone} câu đã làm
@@ -529,12 +575,16 @@
     } else {
       let correct = 0;
       const byChapter = {};
+      const byDiff = { easy: { total: 0, correct: 0 }, medium: { total: 0, correct: 0 }, hard: { total: 0, correct: 0 } };
       for (const q of exam.questions) {
         if (!byChapter[q.chapter]) byChapter[q.chapter] = { total: 0, correct: 0 };
         byChapter[q.chapter].total++;
+        const dk = getQuestionDifficulty(q);
+        byDiff[dk].total++;
         if (exam.answers[q.id] === q.correct) {
           correct++;
           byChapter[q.chapter].correct++;
+          byDiff[dk].correct++;
         }
       }
       const score10 = ((correct / Math.max(total, 1)) * 10).toFixed(2);
@@ -548,6 +598,20 @@
             <div class="breakdown-item">
               <div class="breakdown-title">${ch.shortTitle}: ${ch.title}</div>
               <div class="breakdown-val" style="color:${ch.color}">${b.correct} / ${b.total} câu đúng</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const diffBreakdownHtml = ['easy', 'medium', 'hard']
+        .filter((k) => byDiff[k].total > 0)
+        .map((k) => {
+          const dm = DIFF_META[k];
+          const b = byDiff[k];
+          return `
+            <div class="breakdown-item">
+              <div class="breakdown-title">Mức độ: ${dm.label}</div>
+              <div class="breakdown-val" style="color:${dm.color}">${b.correct} / ${b.total} câu đúng</div>
             </div>
           `;
         })
@@ -569,6 +633,7 @@
             </div>
           </div>
           <div class="result-breakdown">${breakdownHtml}</div>
+          <div class="result-diff-breakdown">${diffBreakdownHtml}</div>
         </div>
       `;
     }
@@ -639,12 +704,23 @@
       });
     });
 
+    // Difficulty filter select
+    const diffSelect = document.getElementById('difficultyFilterSelect');
+    if (diffSelect) {
+      diffSelect.addEventListener('change', (e) => {
+        state.filterDifficulty = e.target.value;
+        state.focusIndex = 0;
+        renderPracticeWorkspace();
+      });
+    }
+
     // Clear filters button
     const clearBtn = document.getElementById('clearFiltersBtn');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         state.activeSection = 'all';
         state.filterStatus = 'all';
+        state.filterDifficulty = 'all';
         state.searchQuery = '';
         document.getElementById('searchInput').value = '';
         renderPracticeWorkspace();
@@ -873,6 +949,8 @@
     const chCorrect = chapterPool.filter((q) => state.answers[q.id] === q.correct).length;
     const chWrong = chDone - chCorrect;
     const chBookmarked = chapterPool.filter((q) => state.bookmarks[q.id]).length;
+    const diffCounts = { easy: 0, medium: 0, hard: 0 };
+    for (const q of chapterPool) diffCounts[getQuestionDifficulty(q)]++;
 
     const pillAll = document.querySelector('[data-filter="all"]');
     const pillUn = document.querySelector('[data-filter="unanswered"]');
@@ -894,13 +972,110 @@
     return a;
   }
 
-  function startExam(scope, count, minutes) {
-    stopExam();
-    let pool = scope === 'all' ? allQuestions.slice() : allQuestions.filter((q) => q.chapter === Number(scope));
-    pool = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+  function pickBalancedExam(pool, chaptersList, targetCount, difficultyMode) {
+    if (targetCount >= pool.length) {
+      return shuffleArray(pool);
+    }
+    if (difficultyMode === 'random') {
+      return shuffleArray(pool).slice(0, targetCount);
+    }
+    if (difficultyMode === 'hard') {
+      const hard = shuffleArray(pool.filter((q) => getQuestionDifficulty(q) === 'hard'));
+      const med = shuffleArray(pool.filter((q) => getQuestionDifficulty(q) === 'medium'));
+      const easy = shuffleArray(pool.filter((q) => getQuestionDifficulty(q) === 'easy'));
+      return shuffleArray([...hard, ...med, ...easy].slice(0, targetCount));
+    }
 
-    const ch = scope === 'all' ? null : getChapterById(Number(scope));
-    const title = ch ? `Đề thi ${ch.shortTitle}: ${ch.title}` : 'Đề thi tổng hợp IT4172';
+    // Stratified balanced selection by chapter and Easy (35%) / Medium (40%) / Hard (25%)
+    const quotas = {};
+    const sortedCh = chaptersList.slice().sort((a, b) => a - b);
+    if (targetCount === 40 && sortedCh.join(',') === '1,2,4') {
+      quotas[1] = 18;
+      quotas[2] = 12;
+      quotas[4] = 10;
+    } else {
+      let assigned = 0;
+      for (const chId of chaptersList) {
+        const chSize = pool.filter((q) => q.chapter === chId).length;
+        const quota = Math.min(chSize, Math.floor((targetCount * chSize) / pool.length));
+        quotas[chId] = quota;
+        assigned += quota;
+      }
+      // Distribute remainder across chapters with spare capacity
+      let idx = 0;
+      while (assigned < targetCount) {
+        const chId = chaptersList[idx % chaptersList.length];
+        const chSize = pool.filter((q) => q.chapter === chId).length;
+        if ((quotas[chId] || 0) < chSize) {
+          quotas[chId] = (quotas[chId] || 0) + 1;
+          assigned++;
+        }
+        idx++;
+        if (idx > targetCount * 10) break;
+      }
+    }
+
+    const picked = [];
+    for (const chId of chaptersList) {
+      const chQuota = quotas[chId] || 0;
+      if (chQuota <= 0) continue;
+      const chPool = pool.filter((q) => q.chapter === chId);
+      const buckets = {
+        easy: shuffleArray(chPool.filter((q) => getQuestionDifficulty(q) === 'easy')),
+        medium: shuffleArray(chPool.filter((q) => getQuestionDifficulty(q) === 'medium')),
+        hard: shuffleArray(chPool.filter((q) => getQuestionDifficulty(q) === 'hard')),
+      };
+
+      const wantEasy = Math.round(chQuota * 0.35);
+      const wantHard = Math.round(chQuota * 0.25);
+      const wantMed = Math.max(0, chQuota - wantEasy - wantHard);
+
+      const chChosen = [];
+      const chosenIds = new Set();
+      const takeFrom = (arr, n) => {
+        for (const item of arr) {
+          if (n <= 0) break;
+          if (!chosenIds.has(item.id)) {
+            chChosen.push(item);
+            chosenIds.add(item.id);
+            n--;
+          }
+        }
+      };
+
+      takeFrom(buckets.easy, wantEasy);
+      takeFrom(buckets.medium, wantMed);
+      takeFrom(buckets.hard, wantHard);
+
+      if (chChosen.length < chQuota) {
+        takeFrom(shuffleArray(chPool), chQuota - chChosen.length);
+      }
+      picked.push(...chChosen);
+    }
+
+    return shuffleArray(picked);
+  }
+
+  function startExam(scope, count, minutes, difficultyMode = 'balanced') {
+    stopExam();
+    const chaptersList =
+      scope === 'all'
+        ? chapters.map((c) => c.id)
+        : scope.includes(',')
+          ? scope.split(',').map((s) => Number(s.trim()))
+          : [Number(scope)];
+
+    const rawPool = allQuestions.filter((q) => chaptersList.includes(q.chapter));
+    const targetCount = Math.min(count, rawPool.length);
+    const pool = pickBalancedExam(rawPool, chaptersList, targetCount, difficultyMode);
+
+    let title = 'Đề thi tổng hợp IT4172';
+    if (scope === '1,2,4') {
+      title = 'Đề thi Chương 1, 2 & 4 (IT4172)';
+    } else if (chaptersList.length === 1) {
+      const ch = getChapterById(chaptersList[0]);
+      if (ch) title = `Đề thi ${ch.shortTitle}: ${ch.title}`;
+    }
 
     const durationSec = minutes * 60;
     state.exam = {
@@ -1028,8 +1203,12 @@
     const modal = document.getElementById('examModal');
     document.getElementById('openExamModalBtn').addEventListener('click', () => {
       const scopeEl = document.getElementById('examScope');
-      scopeEl.value = state.activeChapter === 0 ? 'all' : String(state.activeChapter);
+      scopeEl.value = state.activeChapter === 0 ? '1,2,4' : String(state.activeChapter);
       modal.classList.add('open');
+    });
+    document.getElementById('quickExam40Btn').addEventListener('click', () => {
+      modal.classList.remove('open');
+      startExam('1,2,4', 40, 45, 'balanced');
     });
     document.getElementById('closeExamModalBtn').addEventListener('click', () => {
       modal.classList.remove('open');
@@ -1041,8 +1220,9 @@
       const scope = document.getElementById('examScope').value;
       const count = Number(document.getElementById('examCount').value);
       const minutes = Number(document.getElementById('examTime').value);
+      const difficultyMode = document.getElementById('examDifficulty').value;
       modal.classList.remove('open');
-      startExam(scope, count, minutes);
+      startExam(scope, count, minutes, difficultyMode);
     });
 
     // Keyboard navigation in Focus Mode

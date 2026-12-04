@@ -1597,9 +1597,161 @@ window.QUESTIONS = [
     explanation:
       '• **Tầng 1 (nửa trái):** $w(n) = x(n) + x(n-3) \\Rightarrow h_1(n) = \\delta(n) + \\delta(n-3)$.<br>• **Tầng 2 (nửa phải, có hồi tiếp):** $y(n) = w(n) + y(n-1)$ (bộ tích lũy nhân quả) $\\Rightarrow h_2(n) = u(n)$.<br>• **Đáp ứng xung toàn hệ:** $$h(n) = h_1(n) * h_2(n) = u(n) + u(n-3) = \\begin{cases} 0, & n < 0 \\\\ 1, & 0 \\le n \\le 2 \\\\ 2, & n \\ge 3 \\end{cases}$$• **Ổn định:** $\\sum_{n=0}^{\\infty} |h(n)| = 3 + \\sum_{n=3}^{\\infty} 2 = \\infty$ (không hội tụ) $\\Rightarrow$ Hệ thống **không ổn định**.',
   },
+  {
+    id: 'C1-86',
+    source: 'Đề xuất luyện thi (Thay số từ câu lấy mẫu)',
+    chapter: 1,
+    section: '1.1',
+    difficulty: 'easy',
+    topic: '1.1 Định lý lấy mẫu Nyquist',
+    question:
+      'Tín hiệu tương tự $x_a(t) = 3\\cos(200\\pi t) + 5\\sin(500\\pi t)$ được lấy mẫu đều với tần số $F_s$. Tần số lấy mẫu tối thiểu $F_s$ theo định lý Nyquist để không bị chồng phổ là:',
+    options: [
+      '$250\\text{ Hz}$',
+      '$500\\text{ Hz}$',
+      '$1000\\text{ Hz}$',
+      '$700\\text{ Hz}$',
+    ],
+    correct: 1,
+    explanation:
+      'Tách hai thành phần tần số của tín hiệu tương tự:<br>• $\\omega_1 = 200\\pi \\Rightarrow f_1 = \\frac{200\\pi}{2\\pi} = 100\\text{ Hz}$.<br>• $\\omega_2 = 500\\pi \\Rightarrow f_2 = \\frac{500\\pi}{2\\pi} = 250\\text{ Hz}$.<br>Tần số cực đại của phổ là $F_{\\max} = 250\\text{ Hz}$. Theo định lý Nyquist: $$F_s \\ge 2F_{\\max} = 2 \\times 250 = 500\\text{ Hz}$$',
+  },
+  {
+    id: 'C1-87',
+    source: 'Đề xuất luyện thi (Thay số từ câu chu kỳ)',
+    chapter: 1,
+    section: '1.2',
+    difficulty: 'easy',
+    topic: '1.2 Chu kỳ tín hiệu điều hòa rời rạc',
+    question:
+      'Xác định chu kỳ cơ bản $N$ của tín hiệu rời rạc $x(n) = 4\\cos\\left(\\dfrac{3\\pi}{10}n - \\dfrac{\\pi}{6}\\right)$:',
+    options: [
+      '$N = 10$ mẫu',
+      '$N = 30$ mẫu',
+      '$N = 20$ mẫu',
+      'Không tuần hoàn',
+    ],
+    correct: 2,
+    explanation:
+      'Ta có tần số góc rời rạc $\\omega_0 = \\dfrac{3\\pi}{10}$. Lập tỷ số: $$\\frac{\\omega_0}{2\\pi} = \\frac{3\\pi / 10}{2\\pi} = \\frac{3}{20}$$ Vì phân số $\\dfrac{3}{20}$ là hữu tỷ và đã tối giản ($\\gcd(3, 20) = 1$), tín hiệu tuần hoàn với chu kỳ cơ bản nhỏ nhất là $N = 20$ mẫu.',
+  },
+  {
+    id: 'C1-88',
+    source: 'Đề xuất luyện thi (Thay số từ câu năng lượng)',
+    chapter: 1,
+    section: '1.3',
+    difficulty: 'medium',
+    topic: '1.3 Tính năng lượng tín hiệu rời rạc',
+    question:
+      'Tính năng lượng $E_x$ của tín hiệu rời rạc $x(n) = 2\\left(\\dfrac{1}{3}\\right)^n u(n)$:',
+    options: [
+      '$4.5$',
+      '$3.0$',
+      '$6.0$',
+      '$2.25$',
+    ],
+    correct: 0,
+    explanation:
+      'Áp dụng công thức tính năng lượng tín hiệu năng lượng: $$E_x = \\sum_{n=-\\infty}^{\\infty} |x(n)|^2 = \\sum_{n=0}^{\\infty} 4\\left(\\frac{1}{9}\\right)^n = 4 \\cdot \\frac{1}{1 - \\frac{1}{9}} = 4 \\cdot \\frac{9}{8} = 4.5$$',
+  },
+  {
+    id: 'C1-89',
+    source: 'Đề xuất luyện thi (Thay số từ câu dịch & đảo trục)',
+    chapter: 1,
+    section: '1.3',
+    difficulty: 'medium',
+    topic: '1.3 Phép dịch và đảo trục tín hiệu',
+    question:
+      'Cho tín hiệu $x(n) = \\{2,\\, -1,\\, \\underline{4},\\, 3,\\, 1\\}$ ($n \\in [-2, 2]$). Giá trị của tín hiệu $y(n) = x(-n + 1)$ tại $n = 0$ và $n = 2$ lần lượt là:',
+    options: [
+      '$y(0) = -1$ và $y(2) = 3$',
+      '$y(0) = 4$ và $y(2) = 1$',
+      '$y(0) = 3$ và $y(2) = 1$',
+      '$y(0) = 3$ và $y(2) = -1$',
+    ],
+    correct: 3,
+    explanation:
+      'Từ ký hiệu $\\underline{4}$ là gốc $n = 0$, ta có: $x(-2)=2,\\; x(-1)=-1,\\; x(0)=4,\\; x(1)=3,\\; x(2)=1$.<br>Thay trực tiếp vào biểu thức $y(n) = x(-n+1)$:<br>• Tại $n = 0$: $y(0) = x(1) = 3$.<br>• Tại $n = 2$: $y(2) = x(-2+1) = x(-1) = -1$.',
+  },
+  {
+    id: 'C1-90',
+    source: 'Đề xuất luyện thi (Thay số từ câu tổng chập)',
+    chapter: 1,
+    section: '1.4',
+    difficulty: 'medium',
+    topic: '1.4 Tính tổng chập dãy hữu hạn',
+    question:
+      'Tính tổng chập $y(n) = x(n) * h(n)$ với hai dãy nhân quả $x(n) = \\{\\underline{1},\\, 2,\\, 1\\}$ và $h(n) = \\{\\underline{2},\\, -1,\\, 3\\}$:',
+    options: [
+      '$y(n) = \\{\\underline{2},\\, 3,\\, 5,\\, 5,\\, 3\\}$',
+      '$y(n) = \\{\\underline{2},\\, 3,\\, 3,\\, 5,\\, 3\\}$',
+      '$y(n) = \\{\\underline{2},\\, 5,\\, 3,\\, 5,\\, 3\\}$',
+      '$y(n) = \\{\\underline{2},\\, 3,\\, 3,\\, 4,\\, 3\\}$',
+    ],
+    correct: 1,
+    explanation:
+      'Tích chập hai dãy dài $3$ mẫu cho dãy kết quả dài $3 + 3 - 1 = 5$ mẫu ($n = 0..4$), với $y(n) = h(n) + 2h(n-1) + h(n-2)$:<br>• $y(0) = 2$<br>• $y(1) = -1 + 2(2) = 3$<br>• $y(2) = 3 + 2(-1) + 2 = 3$<br>• $y(3) = 2(3) + (-1) = 5$<br>• $y(4) = 3$.<br>*(Kiểm tra tổng: $\\sum y(n) = 16 = 4 \\times 4 = \\sum x \\cdot \\sum h$.)*',
+  },
+  {
+    id: 'C1-91',
+    source: 'Đề xuất luyện thi (Thay số từ BT Kiểm tra quá trình)',
+    chapter: 1,
+    section: '1.4',
+    difficulty: 'hard',
+    topic: '1.4 Tính tổng chập',
+    question:
+      'Tính tổng chập $y(n) = x(n) * h(n)$ với $x(n) = \\text{rect}_4(n)$ và $h(n) = u(n) - u(n-3) + 2\\delta(n-1)$:',
+    options: [
+      '$y(n) = \\{\\underline{1},\\, 3,\\, 5,\\, 5,\\, 3,\\, 1\\}$ với $0 \\le n \\le 5$',
+      '$y(n) = \\{\\underline{1},\\, 4,\\, 5,\\, 4,\\, 1\\}$ với $0 \\le n \\le 4$',
+      '$y(n) = \\{\\underline{1},\\, 4,\\, 5,\\, 5,\\, 4,\\, 1\\}$ với $0 \\le n \\le 5$',
+      '$y(n) = \\{\\underline{1},\\, 4,\\, 6,\\, 6,\\, 4,\\, 1\\}$ với $0 \\le n \\le 5$',
+    ],
+    correct: 2,
+    explanation:
+      '• Ta có $x(n) = \\{1, 1, 1, 1\\}$ ($n = 0..3$) và $h(n) = \\{1, 1, 1\\} + \\{0, 2, 0\\} = \\{1, 3, 1\\}$ ($n = 0..2$).<br>• Dãy $y(n) = h(n) + h(n-1) + h(n-2) + h(n-3)$ dài $4 + 3 - 1 = 6$ mẫu ($n = 0..5$):<br>$y(0)=1,\\; y(1)=1+3=4,\\; y(2)=1+3+1=5,\\; y(3)=1+3+1=5,\\; y(4)=3+1=4,\\; y(5)=1$.<br>*(Kiểm tra tổng: $\\sum y(n) = 20 = 4 \\times 5$.)*',
+  },
+  {
+    id: 'C1-92',
+    source: 'Đề xuất luyện thi (Thay số từ câu ghép hệ thống)',
+    chapter: 1,
+    section: '1.4',
+    difficulty: 'hard',
+    topic: '1.4 Ghép nối tiếp phương trình sai phân',
+    question:
+      'Hệ TTBB $S$ thu được bằng cách mắc nối tiếp $S_1: y_1(n) = 3x_1(n) - x_1(n-1)$ theo sau bởi $S_2: y_2(n) = x_2(n-1) + 2x_2(n-2)$. Quan hệ vào-ra của hệ $S$ là:',
+    options: [
+      '$y(n) = 3x(n-1) + 5x(n-2) - 2x(n-3)$',
+      '$y(n) = 3x(n-1) + 7x(n-2) - 2x(n-3)$',
+      '$y(n) = 3x(n-1) - 5x(n-2) - 2x(n-3)$',
+      '$y(n) = 3x(n) + 5x(n-1) - 2x(n-2)$',
+    ],
+    correct: 0,
+    explanation:
+      'Đặt $x_1(n) = x(n)$ và $x_2(n) = y_1(n) = 3x(n) - x(n-1)$. Thay vào phương trình của $S_2$: $$\\begin{aligned} y(n) &= y_1(n-1) + 2y_1(n-2) \\\\ &= [3x(n-1) - x(n-2)] + 2[3x(n-2) - x(n-3)] \\\\ &= 3x(n-1) + 5x(n-2) - 2x(n-3) \\end{aligned}$$',
+  },
+  {
+    id: 'C1-93',
+    source: 'Đề xuất luyện thi (Thay số từ câu ổn định BIBO)',
+    chapter: 1,
+    section: '1.4',
+    difficulty: 'hard',
+    topic: '1.4 Điều kiện ổn định hệ truy hồi & hai phía',
+    question:
+      'Cho hệ TTBB nhân quả có PTSP $y(n) - \\alpha\\, y(n-1) = 2x(n) - x(n-2)$ và hệ hai phía có $h_2(n) = (0.4)^n u(n) + \\beta^n u(-n-1)$. Điều kiện để **cả hai hệ** đều ổn định BIBO là:',
+    options: [
+      '$|\\alpha| < 1$ và $|\\beta| < 1$',
+      '$|\\alpha| < 1$ và $|\\beta| > 1$',
+      '$|\\alpha| > 1$ và $|\\beta| > 1$',
+      '$|\\alpha| \\le 1$ và $|\\beta| \\ge 1$',
+    ],
+    correct: 1,
+    explanation:
+      '• **Hệ 1:** Đáp ứng xung của hệ nhân quả thỏa mãn $h_1(n) = 2\\alpha^n u(n) - \\alpha^{n-2}u(n-2)$, tổng $\\sum |h_1(n)| < \\infty \\iff |\\alpha| < 1$.<br>• **Hệ 2:** Tách $\\sum_{n=-\\infty}^{\\infty} |h_2(n)| = \\sum_{n=0}^{\\infty} (0.4)^n + \\sum_{m=1}^{\\infty} |\\beta|^{-m}$. Phần nhân quả đã hội tụ ($0.4 < 1$), phần phản nhân quả hội tụ $\\iff |\\beta|^{-1} < 1 \\iff |\\beta| > 1$.',
+  },
 
   // =========================================================================
-  // CHƯƠNG 2: PHÉP BIẾN ĐỔI FOURIER (36 câu)
+  // CHƯƠNG 2: PHÉP BIẾN ĐỔI FOURIER (44 câu)
   // =========================================================================
 
   // --- Mục 2.1: Phép biến đổi Fourier (DTFT & DFT) (9 câu) ---
@@ -2235,6 +2387,158 @@ window.QUESTIONS = [
     correct: 0,
     explanation:
       'Áp dụng tính chất dịch tần số $e^{j\\omega_0 n} h_{lp}[n] \\leftrightarrow H_{lp}\\!\\left(e^{j(\\omega - \\omega_0)}\\right)$:<br>• **Với $h_1[n] = e^{j\\pi n} h_{lp}[n]$:** $H_1(e^{j\\omega}) = H_{lp}(e^{j(\\omega - \\pi)})$, tức dịch phổ của $H_{lp}$ sang hai biên $\\pm \\pi$. Trong chu kỳ $(-\\pi, \\pi]$, dải thông là $0.8\\pi < |\\omega| \\le \\pi \\Rightarrow$ **Bộ lọc thông cao** với tần số cắt $\\omega_c = 0.8\\pi$.<br>• **Với $h_2[n] = 2\\,h_{lp}[n]\\cos(0.5\\pi n) = h_{lp}[n]\\left(e^{j0.5\\pi n} + e^{-j0.5\\pi n}\\right)$:** $$H_2(e^{j\\omega}) = H_{lp}(e^{j(\\omega - 0.5\\pi)}) + H_{lp}(e^{j(\\omega + 0.5\\pi)})$$ Hai vùng dải thông rộng $\\pm 0.2\\pi$ được dịch đến tâm $\\pm 0.5\\pi$, tức $0.3\\pi < |\\omega| < 0.7\\pi$ (biên độ bằng $1$) $\\Rightarrow$ **Bộ lọc thông dải**.<br>*(Ghi chú thực hành Octave trang 12: Với $N = 1000$ mẫu, chỉ số $k = 1..500$ của <code>abs(fft(h, 1000))</code> biểu diễn nửa phổ dương $[0, \\pi]$ để quan sát trực quan dải thông $0.2\\pi$, $0.8\\pi.. \\pi$ và $0.3\\pi..0.7\\pi$.)*',
+  },
+  {
+    id: 'C2-37',
+    source: 'Đề xuất luyện thi (Thay số từ câu DTFT cơ bản)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'easy',
+    topic: '2.1 Biến đổi Fourier DTFT',
+    question:
+      'Biến đổi Fourier (DTFT) của tín hiệu $x(n) = 3\\left(-\\dfrac{1}{4}\\right)^n u(n)$ là:',
+    options: [
+      '$\\dfrac{3}{1 - \\frac{1}{4}e^{-j\\omega}}$',
+      '$\\dfrac{3}{1 + \\frac{1}{4}e^{-j\\omega}}$',
+      '$\\dfrac{1}{3 + \\frac{1}{4}e^{-j\\omega}}$',
+      '$\\dfrac{3}{1 + 4e^{-j\\omega}}$',
+    ],
+    correct: 1,
+    explanation:
+      'Áp dụng cặp biến đổi chuẩn $a^n u(n) \\xleftrightarrow{\\text{DTFT}} \\dfrac{1}{1 - a e^{-j\\omega}}$ (với $|a| < 1$) cho $a = -\\dfrac{1}{4}$ rồi nhân $3$: $$X(e^{j\\omega}) = \\frac{3}{1 - (-\\frac{1}{4})e^{-j\\omega}} = \\frac{3}{1 + \\frac{1}{4}e^{-j\\omega}}$$',
+  },
+  {
+    id: 'C2-38',
+    source: 'Đề xuất luyện thi (Thay số từ câu tính chất lọc)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'easy',
+    topic: '2.1 Đáp ứng tần số & tính chất lọc',
+    question:
+      'Cho hệ thống TTBB có phương trình sai phân $y(n) + 0.5\\,y(n-1) = x(n) - 2x(n-1) + x(n-2)$. Giá trị $|H(e^{j0})|$, $|H(e^{j\\pi})|$ và tính chất lọc của hệ là:',
+    options: [
+      '$|H(e^{j0})| = 8,\\; |H(e^{j\\pi})| = 0$; bộ lọc thông thấp',
+      '$|H(e^{j0})| = 0,\\; |H(e^{j\\pi})| = 4$; bộ lọc thông cao',
+      '$|H(e^{j0})| = 0,\\; |H(e^{j\\pi})| = 8$; bộ lọc thông cao',
+      '$|H(e^{j0})| = \\dfrac{8}{3},\\; |H(e^{j\\pi})| = 0$; bộ lọc thông thấp',
+    ],
+    correct: 2,
+    explanation:
+      'Từ PTSP suy ra đáp ứng tần số: $$H(e^{j\\omega}) = \\frac{1 - 2e^{-j\\omega} + e^{-j2\\omega}}{1 + 0.5e^{-j\\omega}}$$• Tại $\\omega = 0$ ($e^{-j0} = 1$): $H(e^{j0}) = \\dfrac{1 - 2 + 1}{1 + 0.5} = 0$.<br>• Tại $\\omega = \\pi$ ($e^{-j\\pi} = -1, e^{-j2\\pi} = 1$): $H(e^{j\\pi}) = \\dfrac{1 + 2 + 1}{1 - 0.5} = 8$.<br>Chặn tần số thấp ($\\omega=0$) và cho qua tần số cao ($\\omega=\\pi$) $\\Rightarrow$ **Bộ lọc thông cao**.',
+  },
+  {
+    id: 'C2-39',
+    source: 'Đề xuất luyện thi (Thay số từ câu đáp ứng hàm mũ)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'medium',
+    topic: '2.1 Đáp ứng với hàm mũ phức',
+    question:
+      'Cho hệ TTBB nhân quả có đáp ứng xung $h(n) = \\left(\\dfrac{1}{3}\\right)^n u(n)$. Tính đáp ứng $y(n)$ của hệ với đầu vào $x(n) = 5\\,e^{j\\frac{\\pi}{2}n}$:',
+    options: [
+      '$y(n) = (4.5 - 1.5j)e^{j\\frac{\\pi}{2}n}$',
+      '$y(n) = (4.5 + 1.5j)e^{j\\frac{\\pi}{2}n}$',
+      '$y(n) = (3 - j)e^{j\\frac{\\pi}{2}n}$',
+      '$y(n) = 7.5\\,e^{j\\frac{\\pi}{2}n}$',
+    ],
+    correct: 0,
+    explanation:
+      'Đáp ứng tần số là $H(e^{j\\omega}) = \\dfrac{1}{1 - \\frac{1}{3}e^{-j\\omega}}$. Tại $\\omega_0 = \\dfrac{\\pi}{2}$ ($e^{-j\\pi/2} = -j$): $$H(e^{j\\pi/2}) = \\frac{1}{1 + \\frac{j}{3}} = \\frac{1 - \\frac{j}{3}}{1 + \\frac{1}{9}} = \\frac{9}{10} - j\\frac{3}{10} = 0.9 - 0.3j$$ Suy ra $y(n) = H(e^{j\\pi/2})x(n) = 5(0.9 - 0.3j)e^{j\\frac{\\pi}{2}n} = (4.5 - 1.5j)e^{j\\frac{\\pi}{2}n}$.',
+  },
+  {
+    id: 'C2-40',
+    source: 'Đề xuất luyện thi (Thay số từ câu DFT 4 điểm)',
+    chapter: 2,
+    section: '2.2',
+    difficulty: 'medium',
+    topic: '2.2 Phép biến đổi DFT N = 4',
+    question:
+      'Tính biến đổi Fourier rời rạc $4$ điểm (DFT với $N = 4$) của dãy $x(n) = \\{2,\\, 0,\\, 2,\\, 0\\}$ ($n = 0, 1, 2, 3$):',
+    options: [
+      '$X(k) = \\{4,\\, 2,\\, 0,\\, 2\\}$',
+      '$X(k) = \\{4,\\, 0,\\, 4,\\, 0\\}$',
+      '$X(k) = \\{2,\\, 0,\\, 2,\\, 0\\}$',
+      '$X(k) = \\{4,\\, -4,\\, 4,\\, -4\\}$',
+    ],
+    correct: 1,
+    explanation:
+      'Áp dụng định nghĩa DFT $N = 4$: $$X(k) = \\sum_{n=0}^{3} x(n) e^{-j\\frac{2\\pi}{4}kn} = 2 + 2e^{-j\\pi k} = 2 + 2(-1)^k$$ Thay $k = 0, 1, 2, 3$ thu được: $X(0) = 4,\\; X(1) = 0,\\; X(2) = 4,\\; X(3) = 0$.',
+  },
+  {
+    id: 'C2-41',
+    source: 'Đề xuất luyện thi (Thay số từ câu độ phức tạp FFT)',
+    chapter: 2,
+    section: '2.2',
+    difficulty: 'medium',
+    topic: '2.2 Độ phức tạp thuật toán FFT',
+    question:
+      'So sánh số phép nhân phức khi dùng thuật toán FFT cơ số $2$ với tính DFT trực tiếp cho chuỗi dữ liệu dài $N = 1024$ mẫu:',
+    options: [
+      'FFT: $10\\,240$ phép nhân; DFT trực tiếp: $1\\,048\\,576$ phép nhân',
+      'FFT: $5\\,120$ phép nhân; DFT trực tiếp: $524\\,288$ phép nhân',
+      'FFT: $5\\,120$ phép nhân; DFT trực tiếp: $1\\,048\\,576$ phép nhân',
+      'FFT: $1\\,024$ phép nhân; DFT trực tiếp: $10\\,240$ phép nhân',
+    ],
+    correct: 2,
+    explanation:
+      'Với $N = 1024 = 2^{10}$:<br>• **DFT trực tiếp:** cần $N^2 = 1024^2 = 1\\,048\\,576$ phép nhân phức.<br>• **FFT cơ số $2$:** cần $\\dfrac{N}{2}\\log_2 N = 512 \\times 10 = 5\\,120$ phép nhân phức *(nhanh hơn khoảng $204.8$ lần)*.',
+  },
+  {
+    id: 'C2-42',
+    source: 'Đề xuất luyện thi (Thay số từ Slide BT XLTHS Tr. 4)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'hard',
+    topic: '2.1 Dùng biến đổi Fourier tìm đáp ứng hệ thống',
+    question:
+      'Dùng phép biến đổi Fourier (DTFT) tìm đáp ứng $y(n)$ của hệ có $h(n) = 6\\left(\\dfrac{1}{2}\\right)^n u(n)$ khi tín hiệu vào là $x(n) = \\left(-\\dfrac{1}{4}\\right)^n u(n)$:',
+    options: [
+      '$y(n) = \\left[2\\left(\\dfrac{1}{2}\\right)^n + 4\\left(-\\dfrac{1}{4}\\right)^n\\right] u(n)$',
+      '$y(n) = \\left[4\\left(\\dfrac{1}{2}\\right)^n - 2\\left(-\\dfrac{1}{4}\\right)^n\\right] u(n)$',
+      '$y(n) = 6\\left(-\\dfrac{1}{8}\\right)^n u(n)$',
+      '$y(n) = \\left[4\\left(\\dfrac{1}{2}\\right)^n + 2\\left(-\\dfrac{1}{4}\\right)^n\\right] u(n)$',
+    ],
+    correct: 3,
+    explanation:
+      'Chuyển sang miền tần số: $H(e^{j\\omega}) = \\dfrac{6}{1 - \\frac{1}{2}e^{-j\\omega}}$, $X(e^{j\\omega}) = \\dfrac{1}{1 + \\frac{1}{4}e^{-j\\omega}}$.<br>Suy ra: $$Y(e^{j\\omega}) = \\frac{6}{\\left(1 - \\frac{1}{2}e^{-j\\omega}\\right)\\left(1 + \\frac{1}{4}e^{-j\\omega}\\right)} = \\frac{4}{1 - \\frac{1}{2}e^{-j\\omega}} + \\frac{2}{1 + \\frac{1}{4}e^{-j\\omega}}$$ Lấy biến đổi Fourier ngược: $$y(n) = \\left[4\\left(\\frac{1}{2}\\right)^n + 2\\left(-\\frac{1}{4}\\right)^n\\right] u(n)$$',
+  },
+  {
+    id: 'C2-43',
+    source: 'Đề xuất luyện thi (Thay số từ Slide BT XLTHS Tr. 5)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'hard',
+    topic: '2.1 Đáp ứng xác lập với tín hiệu điều hòa',
+    question:
+      'Tìm đáp ứng xác lập $y(n)$ của hệ TTBB có $H(e^{j\\omega}) = \\dfrac{1 + e^{-j2\\omega}}{1 - \\frac{1}{2}e^{-j4\\omega}}$ với tín hiệu vào $x(n) = 3\\cos\\left(\\dfrac{\\pi}{4}n\\right)$:',
+    options: [
+      '$y(n) = 2\\sqrt{2}\\cos\\left(\\dfrac{\\pi}{4}n - \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = 2\\sqrt{2}\\cos\\left(\\dfrac{\\pi}{4}n + \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = 6\\sqrt{2}\\cos\\left(\\dfrac{\\pi}{4}n - \\dfrac{\\pi}{4}\\right)$',
+      '$y(n) = \\dfrac{2\\sqrt{2}}{3}\\cos\\left(\\dfrac{\\pi}{4}n - \\dfrac{\\pi}{4}\\right)$',
+    ],
+    correct: 0,
+    explanation:
+      'Tại $\\omega_0 = \\dfrac{\\pi}{4}$, ta có $e^{-j2\\omega_0} = e^{-j\\pi/2} = -j$ và $e^{-j4\\omega_0} = e^{-j\\pi} = -1$: $$H(e^{j\\pi/4}) = \\frac{1 - j}{1 - \\frac{1}{2}(-1)} = \\frac{2}{3}(1 - j) = \\frac{2\\sqrt{2}}{3}e^{-j\\pi/4}$$ Nhân với biên độ đầu vào $A = 3$: $$y(n) = 3 \\cdot \\frac{2\\sqrt{2}}{3}\\cos\\left(\\frac{\\pi}{4}n - \\frac{\\pi}{4}\\right) = 2\\sqrt{2}\\cos\\left(\\frac{\\pi}{4}n - \\frac{\\pi}{4}\\right)$$',
+  },
+  {
+    id: 'C2-44',
+    source: 'Đề xuất luyện thi (Thay số từ Slide BT XLTHS Tr. 11)',
+    chapter: 2,
+    section: '2.1',
+    difficulty: 'hard',
+    topic: '2.1 Biến đổi tần số & điều chế đáp ứng xung',
+    question:
+      'Cho bộ lọc thông thấp lý tưởng $H_{lp}(e^{j\\omega})$ có tần số cắt $\\omega_c = 0.15\\pi$. Hệ có đáp ứng xung $h_3[n] = 2\\,h_{lp}[n]\\cos(0.4\\pi n)$ là loại bộ lọc nào và có dải thông trên $[0, \\pi]$ là bao nhiêu?',
+    options: [
+      'Bộ lọc thông cao với tần số cắt $\\omega_c = 0.85\\pi$',
+      'Bộ lọc thông dải với dải thông $0.25\\pi < \\omega < 0.55\\pi$',
+      'Bộ lọc thông dải với dải thông $0.15\\pi < \\omega < 0.4\\pi$',
+      'Bộ lọc chắn dải với dải chắn $0.25\\pi < \\omega < 0.55\\pi$',
+    ],
+    correct: 1,
+    explanation:
+      'Viết $h_3[n] = h_{lp}[n]\\left(e^{j0.4\\pi n} + e^{-j0.4\\pi n}\\right)$ và dùng tính chất dịch tần số: $$H_3(e^{j\\omega}) = H_{lp}\\!\\left(e^{j(\\omega - 0.4\\pi)}\\right) + H_{lp}\\!\\left(e^{j(\\omega + 0.4\\pi)}\\right)$$ Dải thông của $H_{lp}$ là $(-0.15\\pi, 0.15\\pi)$ được dịch tâm lên $+0.4\\pi$ và $-0.4\\pi$. Do đó trên $[0, \\pi]$, hệ là **bộ lọc thông dải** với dải thông $0.4\\pi - 0.15\\pi < \\omega < 0.4\\pi + 0.15\\pi$, tức $0.25\\pi < \\omega < 0.55\\pi$.',
   },
 
   // =========================================================================
@@ -3141,5 +3445,157 @@ window.QUESTIONS = [
     correct: 1,
     explanation:
       'Đáp ứng tần số: $H(e^{j\\omega}) = 2 - e^{-j\\omega} + 2e^{-j2\\omega} = e^{-j\\omega}(4\\cos\\omega - 1)$.<br>Triệt tiêu khi $\\cos\\omega = 0.25 \\iff \\omega = \\arccos(0.25) \\approx 1.3181\\text{ rad}$. Quy đổi tần số: $$F = \\frac{\\arccos(0.25)}{2\\pi} \\times 2000 \\approx 419.57\\text{ Hz}$$',
+  },
+  {
+    id: 'C4-28',
+    source: 'Đề xuất luyện thi (Thay số từ câu LPF lý tưởng)',
+    chapter: 4,
+    section: '4.2',
+    difficulty: 'easy',
+    topic: '4.2 Bộ lọc thông thấp lý tưởng',
+    question:
+      'Bộ lọc **thông thấp** lý tưởng pha không với tần số cắt $\\omega_c = \\dfrac{\\pi}{4}$ có đáp ứng xung là $h_{lp}(n)$. Giá trị $h_{lp}(0)$ bằng:',
+    options: [
+      '$\\dfrac{3}{4}$',
+      '$\\dfrac{1}{4}$',
+      '$\\dfrac{1}{2}$',
+      '$0$',
+    ],
+    correct: 1,
+    explanation:
+      'Theo **Mục 4.2.4 phần 1 (trang 107 bài giảng)**: $$h_{lp}(0) = \\frac{\\omega_c}{\\pi} = \\frac{\\pi/4}{\\pi} = \\frac{1}{4}$$',
+  },
+  {
+    id: 'C4-29',
+    source: 'Đề xuất luyện thi (Thay số từ câu HPF lý tưởng)',
+    chapter: 4,
+    section: '4.2',
+    difficulty: 'easy',
+    topic: '4.2 Bộ lọc thông cao lý tưởng',
+    question:
+      'Bộ lọc **thông cao** lý tưởng pha không với tần số cắt $\\omega_c = \\dfrac{\\pi}{5}$ có đáp ứng xung là $h_{hp}(n)$. Giá trị $h_{hp}(0)$ bằng:',
+    options: [
+      '$\\dfrac{1}{5}$',
+      '$\\dfrac{2}{5}$',
+      '$\\dfrac{4}{5}$',
+      '$1$',
+    ],
+    correct: 2,
+    explanation:
+      'Theo **Mục 4.2.4 phần 2 (trang 108 bài giảng)**: $$h_{hp}(0) = 1 - \\frac{\\omega_c}{\\pi} = 1 - \\frac{\\pi/5}{\\pi} = 1 - \\frac{1}{5} = \\frac{4}{5}$$',
+  },
+  {
+    id: 'C4-30',
+    source: 'Đề xuất luyện thi (Thay số từ câu BSF lý tưởng)',
+    chapter: 4,
+    section: '4.2',
+    difficulty: 'medium',
+    topic: '4.2 Bộ lọc chắn dải lý tưởng',
+    question:
+      'Bộ lọc **chắn dải** lý tưởng pha không có hai tần số cắt $\\omega_{c1} = \\dfrac{\\pi}{4}$ và $\\omega_{c2} = \\dfrac{3\\pi}{4}$. Giá trị đáp ứng xung tại gốc $h_{bs}(0)$ bằng:',
+    options: [
+      '$\\dfrac{1}{2}$',
+      '$\\dfrac{1}{4}$',
+      '$\\dfrac{3}{4}$',
+      '$0$',
+    ],
+    correct: 0,
+    explanation:
+      'Theo **Mục 4.2.4 phần 4 (trang 110 bài giảng)**: $$h_{bs}(0) = 1 - \\frac{\\omega_{c2} - \\omega_{c1}}{\\pi} = 1 - \\frac{\\frac{3\\pi}{4} - \\frac{\\pi}{4}}{\\pi} = 1 - \\frac{1}{2} = \\frac{1}{2}$$',
+  },
+  {
+    id: 'C4-31',
+    source: 'Đề xuất luyện thi (Thay số từ câu FIR pha tuyến tính)',
+    chapter: 4,
+    section: '4.3',
+    difficulty: 'medium',
+    topic: '4.3 Phân loại FIR pha tuyến tính & đáp ứng biên độ',
+    question:
+      'Cho bộ lọc FIR có đáp ứng xung $h(n) = \\{2,\\, -1,\\, 4,\\, -1,\\, 2\\}$ ($n = 0..4$). Bộ lọc này thuộc loại FIR pha tuyến tính nào và có $|H(e^{j0})|$ bằng bao nhiêu?',
+    options: [
+      'FIR loại 2 (đối xứng chẵn, $N$ chẵn) và $|H(e^{j0})| = 6$',
+      'FIR loại 3 (đối xứng lẻ, $N$ lẻ) và $|H(e^{j0})| = 0$',
+      'FIR loại 1 (đối xứng chẵn, $N$ lẻ) và $|H(e^{j0})| = 10$',
+      'FIR loại 1 (đối xứng chẵn, $N$ lẻ) và $|H(e^{j0})| = 6$',
+    ],
+    correct: 3,
+    explanation:
+      '• Chiều dài $N = 5$ (lẻ) và $h(n) = h(4-n)$ ($2=2,\\; -1=-1$) $\\Rightarrow$ đối xứng chẵn, thuộc **FIR loại 1**.<br>• Tại $\\omega = 0$: $$H(e^{j0}) = \\sum_{n=0}^{4} h(n) = 2 - 1 + 4 - 1 + 2 = 6 \\implies |H(e^{j0})| = 6$$',
+  },
+  {
+    id: 'C4-32',
+    source: 'Đề xuất luyện thi (Thay số từ câu tính |H(π)| FIR)',
+    chapter: 4,
+    section: '4.3',
+    difficulty: 'medium',
+    topic: '4.3 Đáp ứng biên độ FIR loại 2',
+    question:
+      'Cho bộ lọc FIR có đáp ứng xung $h(n) = \\{1,\\, 3,\\, -2,\\, -2,\\, 3,\\, 1\\}$ ($n = 0..5$). Giá trị $|H(e^{j\\pi})|$ bằng:',
+    options: [
+      '$0$',
+      '$4$',
+      '$8$',
+      '$12$',
+    ],
+    correct: 0,
+    explanation:
+      'Đây là bộ lọc **FIR loại 2** ($N = 6$ chẵn, đối xứng chẵn), luôn triệt tiêu tại tần số cao nhất $\\omega = \\pi$. Kiểm tra trực tiếp: $$H(e^{j\\pi}) = \\sum_{n=0}^{5} h(n)(-1)^n = 1 - 3 - 2 + 2 + 3 - 1 = 0 \\implies |H(e^{j\\pi})| = 0$$',
+  },
+  {
+    id: 'C4-33',
+    source: 'Đề xuất luyện thi (Thay số từ câu tính |H(π/2)| FIR)',
+    chapter: 4,
+    section: '4.3',
+    difficulty: 'hard',
+    topic: '4.3 Tính đáp ứng biên độ FIR đối xứng lẻ',
+    question:
+      'Cho bộ lọc FIR đối xứng lẻ có đáp ứng xung $h(n) = \\{-2,\\, -1,\\, 0,\\, 1,\\, 2\\}$ ($n = 0..4$). Đáp ứng biên độ $|H(e^{j\\pi/2})|$ bằng:',
+    options: [
+      '$0$',
+      '$2$',
+      '$4$',
+      '$6$',
+    ],
+    correct: 1,
+    explanation:
+      'Áp dụng công thức DTFT tại $\\omega = \\dfrac{\\pi}{2}$ ($e^{-jn\\pi/2} = \\{1, -j, -1, j, 1\\}$ với $n = 0..4$): $$H(e^{j\\pi/2}) = -2(1) + (-1)(-j) + 0(-1) + 1(j) + 2(1) = 2j$$ Lấy mô-đun: $|H(e^{j\\pi/2})| = |2j| = 2$.',
+  },
+  {
+    id: 'C4-34',
+    source: 'Đề xuất luyện thi (Thay số từ BT lọc nhiễu FIR)',
+    chapter: 4,
+    section: '4.3',
+    difficulty: 'hard',
+    topic: '4.3 Bộ lọc triệt nhiễu FIR',
+    question:
+      'Cho bộ lọc FIR có phương trình sai phân $y(n) = x(n) + x(n-1) + x(n-2)$. Nếu tín hiệu vào có tần số lấy mẫu $F_s = 1200\\text{ Hz}$, tần số nhiễu băng hẹp bị bộ lọc triệt tiêu hoàn toàn là:',
+    options: [
+      '$200\\text{ Hz}$',
+      '$300\\text{ Hz}$',
+      '$400\\text{ Hz}$',
+      '$600\\text{ Hz}$',
+    ],
+    correct: 2,
+    explanation:
+      'Đáp ứng tần số: $H(e^{j\\omega}) = 1 + e^{-j\\omega} + e^{-j2\\omega} = e^{-j\\omega}(2\\cos\\omega + 1)$.<br>Nhiễu bị triệt tiêu hoàn toàn khi $H(e^{j\\omega}) = 0 \\iff \\cos\\omega = -\\dfrac{1}{2} \\iff \\omega = \\dfrac{2\\pi}{3}$ (trên $[0, \\pi]$). Quy đổi tần số thực: $$F = \\frac{\\omega}{2\\pi} F_s = \\frac{2\\pi/3}{2\\pi} \\times 1200 = 400\\text{ Hz}$$',
+  },
+  {
+    id: 'C4-35',
+    source: 'Đề xuất luyện thi (Thay số từ câu bất biến xung IIR)',
+    chapter: 4,
+    section: '4.4',
+    difficulty: 'hard',
+    topic: '4.4 Thiết kế IIR bằng phương pháp bất biến xung',
+    question:
+      'Cho bộ lọc tương tự có hàm truyền đạt $H_a(s) = \\dfrac{3}{s + 2}$. Dùng phương pháp bất biến xung với chu kỳ lấy mẫu $T = 0.5\\text{ s}$, hàm truyền đạt $H(z)$ của bộ lọc số tương đương là:',
+    options: [
+      '$H(z) = \\dfrac{3}{1 + e^{-1} z^{-1}}$',
+      '$H(z) = \\dfrac{3}{1 - e^{-2} z^{-1}}$',
+      '$H(z) = \\dfrac{1}{1 - 3e^{-1} z^{-1}}$',
+      '$H(z) = \\dfrac{3}{1 - e^{-1} z^{-1}}$',
+    ],
+    correct: 3,
+    explanation:
+      'Áp dụng công thức phương pháp bất biến xung (**Mục 4.4.4, trang 132–133 bài giảng**): $$H_a(s) = \\frac{3}{s - (-2)} \\implies A = 3,\\; s_p = -2$$ Với $T = 0.5\\text{ s}$, ta có $e^{s_p T} = e^{-2 \\times 0.5} = e^{-1}$, do đó: $$H(z) = \\frac{A}{1 - e^{s_p T} z^{-1}} = \\frac{3}{1 - e^{-1} z^{-1}}$$',
   },
 ];
